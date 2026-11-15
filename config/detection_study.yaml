@@ -69,7 +69,7 @@ evaluation:
   bootstrap_seed: 1234
   preview_count: 12
 gan:
-  config: config/hqgan_sutd.yaml
+  config: config/hqgan_sutd_projected.yaml
   steps: 20000
   candidates_per_class: 400
   fidelity: exploratory_reduced_model

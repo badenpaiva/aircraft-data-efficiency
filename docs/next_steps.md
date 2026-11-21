@@ -1,5 +1,18 @@
 # Next steps
 
+## Update, 21 November 2026: relabel v1 and the long-budget study
+
+- **Relabel v1 is the active dataset** (`config/experiment.yaml`, export `data/processed/sutd_v4_relabel_v1_units`). The original labels are in `config/experiment_sutd_v4.yaml`. On the same validation images and new labels, yolo26n trained on the relabel beat the old-label models in all four cells over three seeds, by +0.069 (baseline) and +0.087 (library augmentation) mAP50 at 100% data (`tools/compare_relabel.py`). Absolute scores are still low: the best is 0.164.
+- **Long-budget study planned:** `results/studies/20261121_sutdv4relabel_long`, from `config/studies/20261121_sutdv4relabel_long.yaml`. It has arms `baseline_stdaug`, `classical_light` and `hqgan_1p0`, detectors yolo26n and yolo26m, 25% and 100% data, and seeds 0 to 2, with library augmentation on everywhere. The budget is 100 detector epochs (33% of the paper's 300) and 1,000 kimg per GAN (10% of 10,000) at the paper's batch of 16 (`config/hqgan_sutd_projected_b16.yaml`).
+- **Time on the RTX 2070:** about 11 h for the two arms that need no GAN, about 58 h for the 18 GANs and about 7 h for the HQGAN arm. Run one job at a time; the GPU has 8 GB.
+
+Run order. Each step resumes after an interruption.
+
+1. Real-only and classical cells, which need no GAN: `detection_study.py run --study results/studies/20261121_sutdv4relabel_long --arms baseline_stdaug classical_light`.
+2. GAN pilot, one subset (three classes, about 10 h): `detection_study.py gan --study ... --subset seed0_f10000`. Look at `sheets/` and at `diffusion_horizon` in `losses.jsonl` before going on. If the samples are not recognisable defects, stop here: the remaining 48 GAN hours would be wasted. A horizon pinned at 500 means the AHD ceiling needs raising (see [HQGAN design](hqgan.md)).
+3. Remaining GANs: the same command without `--subset`.
+4. Candidate review, placement and blending per subset, as in [pipeline](pipeline.md), then `run --arms hqgan_1p0`.
+
 Status as of 11 November 2026. Based on an audit of the HQGAN code against Li, Wang and Liu (IEEE TIM 2024, [DOI 10.1109/TIM.2024.3420361](https://doi.org/10.1109/TIM.2024.3420361)) and on the outputs of the first run. Design background is in [HQGAN design](hqgan.md); commands are in [pipeline](pipeline.md).
 
 ## Changed since the audit

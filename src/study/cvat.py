@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from PIL import Image
-from detection_pipeline import resolve, sha256, write_json
+from detection_pipeline import rel, resolve, sha256, write_json
 from .data import identity
 from .runner import load_plan, subset_records
 from .gan import review_file, apply_review_decision
@@ -69,7 +69,7 @@ def export_review(directory,key,stage,output,limit=None):
     if not rows: raise ValueError('No undecided, technically eligible images to export')
     backgrounds={r['export_stem']:r for r in subset_records(plan,key)}
     root=directory/'gan'/key
-    dependencies={str(p.resolve()):sha256(p) for p in
+    dependencies={rel(p):sha256(p) for p in
                   ([root/'candidates_review.json'] if stage=='placements' else
                    [root/'candidates_review.json',root/'placements_review.json'] if stage=='composites' else [])}
     candidates={r['id']:r for r in json.loads((root/'candidates_review.json').read_text())['candidates']} if stage=='placements' else {}
@@ -95,7 +95,7 @@ def export_review(directory,key,stage,output,limit=None):
             require_screening(probe,stage,bundle['study_subset_identity'])
         original,expected=source_info(row,stage,backgrounds)
         if sha256(original)!=expected: raise ValueError('Review image changed before CVAT export')
-        with Image.open(original) as image: width,height=image.size
+        with Image.open(resolve(original)) as image: width,height=image.size
         name=f'{index:06d}_{identity(row_id(row,stage))[:12]}{Path(original).suffix.lower()}'
         node=ET.SubElement(annotations,'image',id=str(index),name=name,width=str(width),height=str(height))
         boxes=reference_boxes(row,stage,plan['names'],width,height)
@@ -114,7 +114,7 @@ def export_review(directory,key,stage,output,limit=None):
     output=resolve(output); output.mkdir(parents=True,exist_ok=False)
     with ZipFile(output/'images.zip','x',compression=ZIP_DEFLATED) as archive:
         for item in items:
-            archive.write(item['image_path'],item['name'])
+            archive.write(resolve(item['image_path']),item['name'])
             if sha256(item['image_path'])!=item['image_sha256']: raise ValueError('Image changed while exporting')
     if stage=='placements':
         with ZipFile(output/'candidate_references.zip','x',compression=ZIP_DEFLATED) as archive:
@@ -124,11 +124,11 @@ def export_review(directory,key,stage,output,limit=None):
                 # Encode as PNG so the reference extension always matches its content.
                 import io
                 buffer=io.BytesIO()
-                with Image.open(candidate['path']) as image: image.convert('RGB').save(buffer,format='PNG')
+                with Image.open(resolve(candidate['path'])) as image: image.convert('RGB').save(buffer,format='PNG')
                 archive.writestr(identity(cid)[:16]+'.png',buffer.getvalue())
     ET.indent(annotations); ET.ElementTree(annotations).write(output/'annotations.xml',encoding='utf-8',xml_declaration=True)
     write_json(output/'labels.json',labels)
-    manifest={'version':1,'exchange_id':exchange_id,'study':str(directory),'plan_identity':plan['plan_identity'],
+    manifest={'version':1,'exchange_id':exchange_id,'study':rel(directory),'plan_identity':plan['plan_identity'],
               'subset':key,'stage':stage,'queue_sha256':sha256(path),'queue_identity':identity(bundle),
               'dependencies':dependencies,'items':items}
     if identity(json.loads(path.read_text()))!=identity(bundle): raise ValueError('Review queue changed while exporting; discard package')

@@ -366,6 +366,23 @@ def scan(root, config, output, reviews=None, d4_order=None, overrides=None):
     return records, summary
 
 
+def balanced_assignment(groups, classes, sources, fractions, splits, seed):
+    features={}
+    for gid,members in groups.items():
+        features[gid]=np.array([len(members)]+[sum(any(a['target_class']==c for a in r['annotations']) for r in members) for c in classes]+[sum(r['source']==src for r in members) for src in sources],dtype=float)
+    total=sum(features.values()); targets=np.array(fractions)[:,None]*total[None,:]
+    current=np.zeros_like(targets); assignment={}
+    order=sorted(groups,key=lambda gid:(-float(np.max(features[gid]/np.maximum(total,1))),hashlib.sha256(f'{seed}:{gid}'.encode()).hexdigest()))
+    for gid in order:
+        costs=[]
+        for i in range(3):
+            trial=current.copy(); trial[i]+=features[gid]
+            costs.append(float(np.sum((trial-targets)**2/np.maximum(targets,1))))
+        chosen=min(range(3),key=lambda i:(costs[i],i))
+        current[chosen]+=features[gid]; assignment[gid]=splits[chosen]
+    return assignment
+
+
 def export_reviewed(root, records, config, output):
     require_review=config['datasets']['annotation_policy'].get('require_domain_and_completeness_review', True)
     statuses={'approved'} if require_review else {'approved', 'provisional'}
@@ -381,19 +398,18 @@ def export_reviewed(root, records, config, output):
     # Ratios are approximate because a related-image group is indivisible.
     classes=config['task']['core_classes']
     sources=sorted({r['source'] for r in approved}) if config['split'].get('stratify_by_source') else []
-    features={}
-    for gid,members in groups.items():
-        features[gid]=np.array([len(members)]+[sum(any(a['target_class']==c for a in r['annotations']) for r in members) for c in classes]+[sum(r['source']==src for r in members) for src in sources],dtype=float)
-    total=sum(features.values()); targets=np.array(fractions)[:,None]*total[None,:]
-    current=np.zeros_like(targets); assignment={}
-    order=sorted(groups,key=lambda gid:(-float(np.max(features[gid]/np.maximum(total,1))),hashlib.sha256(f'{seed}:{gid}'.encode()).hexdigest()))
-    for gid in order:
-        costs=[]
-        for i in range(3):
-            trial=current.copy(); trial[i]+=features[gid]
-            costs.append(float(np.sum((trial-targets)**2/np.maximum(targets,1))))
-        chosen=min(range(3),key=lambda i:(costs[i],i))
-        current[chosen]+=features[gid]; assignment[gid]=splits[chosen]
+    reuse=config['split'].get('reuse_split_manifest')
+    if reuse:
+        # Relabelled versions keep the earlier split so label changes are the only difference.
+        previous={r['image_sha256']:r['split'] for r in json.loads((root/reuse).read_text(encoding='utf-8'))}
+        assignment={}
+        for gid,members in groups.items():
+            found={previous.get(r['image_sha256']) for r in members}
+            if None in found or len(found)!=1:
+                raise ValueError(f'reuse_split_manifest cannot place group {gid}: splits {sorted(map(str,found))}')
+            assignment[gid]=found.pop()
+    else:
+        assignment=balanced_assignment(groups,classes,sources,fractions,splits,seed)
     counts={sp:Counter(a['target_class'] for r in approved if assignment[r['group']]==sp for a in r['annotations']) for sp in splits}
     missing=[f'{sp}:{cls}' for sp in splits for cls in config['task']['core_classes'] if not counts[sp][cls]]
     if missing: raise ValueError('Export blocked: insufficient approved class coverage in '+', '.join(missing)+'. Review more independent groups; do not silently move related copies.')
@@ -411,12 +427,13 @@ def export_reviewed(root, records, config, output):
         exported.append({'image':r['image'],'source':r['source'],'group':r['group'],'split':sp,'export_stem':stem,
                          'review_status':r['status'],'image_sha256':r['image_sha256'],
                          'export_label_sha256':digest(dest/sp/'labels'/(stem+'.txt'))})
-    (dest/'data.yaml').write_text(yaml.safe_dump({'path':str(dest.resolve()),'train':'train/images','val':'val/images','test':'test/images','names':config['task']['core_classes']},sort_keys=False))
+    # No 'path' key: Ultralytics then resolves splits from this file's own folder, so the export can move.
+    (dest/'data.yaml').write_text(yaml.safe_dump({'train':'train/images','val':'val/images','test':'test/images','names':config['task']['core_classes']},sort_keys=False))
     write_json(dest/'split_manifest.json',exported)
     write_json(dest/'counts.json',{'quality':quality,'manual_review_required':require_review,
                                 'images':dict(Counter(r['split'] for r in exported)),'annotations':counts,
                                 'source_by_split':{sp:dict(Counter(r['source'] for r in exported if r['split']==sp)) for sp in splits},
-                                'split_method':'seeded greedy grouped balance of image counts, class presence and configured source strata; approximate ratios',
+                                'split_method':f'copied by image SHA-256 from {reuse}' if reuse else 'seeded greedy grouped balance of image counts, class presence and configured source strata; approximate ratios',
                                 'frozen_run':'Use this exported run for the entire experiment; rescanning changed membership can change group IDs and splits.'})
 
 

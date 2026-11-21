@@ -12,7 +12,9 @@ from study.report import report
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
-    p=sub.add_parser('plan'); p.add_argument('--config',default='config/detection_study.yaml'); p.add_argument('--output',required=True); p.add_argument('--smoke',action='store_true'); p.add_argument('--gan-steps',type=int)
+    p=sub.add_parser('plan'); p.add_argument('--config',required=True,help='config/studies/<YYYYMMDD>_<dataset>_<purpose>.yaml')
+    p.add_argument('--output',help='Default: results/studies/<config name>, or results/studies/smoke/<config name> with --smoke')
+    p.add_argument('--smoke',action='store_true'); p.add_argument('--gan-steps',type=int)
     for command in ('run','finalize-test'):
         p=sub.add_parser(command); p.add_argument('--study',required=True); p.add_argument('--device',default='auto')
         p.add_argument('--models',nargs='+'); p.add_argument('--arms',nargs='+'); p.add_argument('--limit-jobs',type=int); p.add_argument('--retry-failed',action='store_true')
@@ -43,7 +45,10 @@ def main(argv=None):
             p.add_argument('--reviewer',required=True); p.add_argument('--dry-run',action='store_true')
     args=parser.parse_args(argv)
     if args.command=='plan':
-        payload=plan(args.config,args.output,args.smoke,args.gan_steps)
+        # Naming convention: the study folder carries its config's name.
+        output=args.output or f"results/studies/{'smoke/' if args.smoke else ''}{Path(args.config).stem}"
+        payload=plan(args.config,output,args.smoke,args.gan_steps)
+        print(f'Study folder: {output}')
         print(f"Planned {len(payload['jobs'])} detector cells and {len(payload['subsets'])} training subsets. Smoke={payload['smoke']}")
     elif args.command in ('run','finalize-test'):
         if args.limit_jobs is not None and args.limit_jobs<1: parser.error('limit-jobs must be positive')

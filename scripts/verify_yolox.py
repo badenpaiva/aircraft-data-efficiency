@@ -76,7 +76,7 @@ def main():
     model.load_state_dict(torch.load(checkpoint,map_location='cpu',weights_only=False)['model']); model.eval()
     with torch.no_grad():
         for row in selected:
-            tensor,ratio = preproc(cv2.imread(row['image_path']),(320,320))
+            tensor,ratio = preproc(cv2.imread(str(resolve(row['image_path']))),(320,320))
             prediction = postprocess(model(torch.from_numpy(tensor).unsqueeze(0)),len(names),
                 evaluation['confidence_floor'],evaluation['nms_iou'],class_agnostic=False)[0]
             results = []
@@ -115,7 +115,7 @@ def main():
         for row in selected:
             labels = np.array([[x1*row['width'],y1*row['height'],x2*row['width'],y2*row['height'],c]
                                for c,x1,y1,x2,y2 in row['targets']],dtype=np.float32)
-            expected.append(TrainTransform(max_labels,flip_prob=0,hsv_prob=0)(cv2.imread(row['image_path']),labels,(320,320)))
+            expected.append(TrainTransform(max_labels,flip_prob=0,hsv_prob=0)(cv2.imread(str(resolve(row['image_path']))),labels,(320,320)))
         calls = [0]
         def inspect_batch(module, inputs):
             if not module.training: return

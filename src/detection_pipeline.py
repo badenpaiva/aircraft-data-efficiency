@@ -23,8 +23,15 @@ def resolve(path):
     return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
 
 
+def rel(path):
+    """Repo-relative POSIX path for saved records, so studies keep working when the repo moves.
+    Read saved paths back with resolve(); paths outside the repo stay absolute."""
+    path = resolve(path)
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+
+
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    return hashlib.sha256(resolve(path).read_bytes()).hexdigest()
 
 
 def write_json(path, value):

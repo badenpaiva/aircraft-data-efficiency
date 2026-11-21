@@ -11,7 +11,7 @@ import imagehash
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
-from detection_pipeline import sha256, write_json
+from detection_pipeline import resolve, sha256, write_json
 from .data import identity, target_label
 
 VERSION = 1
@@ -84,7 +84,7 @@ def scan_bundle(path, stage, settings=None, names=None):
         reasons, flags, metrics, preview = [], [], {}, None
         try:
             if sha256(image_path) != expected: reasons.append('image_hash_mismatch')
-            with Image.open(image_path) as source:
+            with Image.open(resolve(image_path)) as source:
                 source.load(); picture = source.convert('RGB')
             gray = np.asarray(picture.convert('L'))
             metrics = {'width': picture.width, 'height': picture.height,
@@ -103,7 +103,7 @@ def scan_bundle(path, stage, settings=None, names=None):
                     metrics['gray_std'] = float(gray.std())
                     metrics['laplacian_variance'] = float(cv2.Laplacian(gray, cv2.CV_64F).var())
                 if sha256(r['label_path']) != r['export_label_sha256']: reasons.append('label_hash_mismatch')
-                if Path(r['label_path']).read_text() != target_label(r['targets']): reasons.append('labels_disagree_with_targets')
+                if resolve(r['label_path']).read_text() != target_label(r['targets']): reasons.append('labels_disagree_with_targets')
                 if (r['width'], r['height']) != picture.size: reasons.append('dimension_mismatch')
                 for target in r['targets']:
                     c, x1, y1, x2, y2 = target

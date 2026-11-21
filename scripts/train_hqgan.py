@@ -12,7 +12,7 @@ from augmentation.hqgan.training import PatchDataset, train
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--patches', default='data/interim/sutd_v4_units_gan_patches')
+    p.add_argument('--patches', default='data/interim/sutd_v4_relabel_v1_units_gan_patches')
     p.add_argument('--config', default='config/hqgan_sutd.yaml')
     p.add_argument('--experiment', default='config/experiment.yaml')
     p.add_argument('--class-name', required=True)

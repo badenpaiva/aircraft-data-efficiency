@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from detection_pipeline import check_dataset, sha256, write_json
+from detection_pipeline import check_dataset, rel, sha256, write_json
 
 
 def selected_rows(manifest, stems=None):
@@ -137,7 +137,7 @@ def prepare_patches(data, config, output, stems=None, min_side=8, crop=None):
         write_json(output / 'skipped.json', skipped)
         report = {'status': 'complete', 'stage': 'hqgan_data_preparation',
                   'model_implemented': False, 'quality': counts['quality'],
-                  'source_data': str(data), 'split_manifest_sha256': sha256(data.parent / 'split_manifest.json'),
+                  'source_data': rel(data), 'split_manifest_sha256': sha256(data.parent / 'split_manifest.json'),
                   'training_subset_sha256': identity, 'training_sources': sources,
                   'source_image_count': len(rows), 'patch_count': len(records),
                   'patches_by_class': dict(class_counts), 'skipped_count': len(skipped),

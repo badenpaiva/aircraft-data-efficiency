@@ -1,0 +1,93 @@
+# Long-budget study on relabel v1: real-only, classical and HQGAN arms with yolo26n and yolo26m, seeds 0-2.
+# Budget against the paper (Li, Wang and Liu 2024): detectors 100 of its 300 epochs (33%);
+# each GAN 1,000 of its 10,000 kimg (10%) at its batch size of 16. The GAN is still the reduced
+# model (width 0.25, 64 px), so per-image compute is far below the paper's even at equal kimg.
+# Measured on the RTX 2070 here: yolo26n ~10 s and yolo26m ~22 s per epoch on all 683 images;
+# a GAN ~3.2 h. Estimates: 18 GANs ~58 h; 36 detector cells ~18 h. See docs/next_steps.md.
+# Library augmentation (Ultralytics defaults) is on for every arm: it beat augmentation-off in the
+# recipe and relabel studies. Subsets are pinned to 20261121_sutdv4relabel_baseline, so its
+# baseline_stdaug yolo26n cells give a clean 30-against-100-epoch comparison.
+# Plan with tools/plan_pinned_study.py (plain `detection_study.py plan` ignores subsets_from).
+version: 1
+subsets_from: results/studies/20261121_sutdv4relabel_baseline
+experiment: config/experiment.yaml
+fractions:
+- 0.25
+- 1.0
+seeds:
+- 0
+- 1
+- 2
+min_instances_per_class: 5
+# One light and one heavy detector from the same family, so capacity is the only difference:
+# YOLO26n has 2.6M parameters (6 GFLOPs at 640 px), YOLO26m 21.9M (75 GFLOPs).
+models:
+  yolo26n:
+    backend: ultralytics
+    weights: yolo26n.pt
+  yolo26m:
+    backend: ultralytics
+    weights: yolo26m.pt
+arms:
+  baseline_stdaug:
+    kind: baseline
+  classical_light:
+    kind: classical
+    copies_per_real: 1
+    degrees: 10
+    flip_probability: 0.2
+    noise_std: 0.01
+  hqgan_1p0:
+    kind: hqgan
+    synthetic_ratio: 1.0
+training:
+  epochs: 100
+  image_size: 640
+  # yolo26m peaks at 4.5 GiB at batch 8 on the 8 GiB RTX 2070; shared by both detectors.
+  batch_size: 8
+  workers: 4
+  cpu_threads: 2
+  # Mixed precision on GPUs that pass the library's check; ignored on the CPU.
+  amp: true
+  learning_rate: 0.001
+  optimizer: AdamW
+  patience: 0
+  ultralytics_augmentation: standard
+evaluation:
+  confidence_floor: 0.001
+  operating_confidence: 0.25
+  matching_iou: 0.5
+  nms_iou: 0.7
+  max_detections: 300
+  confidence_sweep:
+  - 0.05
+  - 0.1
+  - 0.25
+  - 0.5
+  - 0.75
+  bootstrap_samples: 2000
+  bootstrap_seed: 1234
+  preview_count: 12
+gan:
+  config: config/hqgan_sutd_projected_b16.yaml
+  # 62,500 steps x batch 16 = 1,000 kimg, 10% of the paper's 10,000 kimg.
+  steps: 62500
+  candidates_per_class: 400
+  fidelity: exploratory_reduced_model
+screening:
+  min_side: 16
+  min_gray_std: 5.0
+  min_laplacian_variance: 15.0
+  near_duplicate_hamming: 2
+# Only used when a model above has backend: yolox (none does at present).
+yolox:
+  repository: .ultralytics/vendor/YOLOX
+  commit: 6ddff4824372906469a7fae2dc3206c7aa4bbaee
+  weights_url: https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.pth
+statistics:
+  reference_arm: baseline_stdaug
+  alpha: 0.05
+  paired_metrics:
+  - map50
+  - map50_95
+  - macro_f1

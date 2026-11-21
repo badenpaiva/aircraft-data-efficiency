@@ -11,7 +11,7 @@ import traceback
 
 import yaml
 
-from detection_pipeline import ROOT,load_config,resolve,sha256,write_json,versions
+from detection_pipeline import ROOT,load_config,rel,resolve,sha256,write_json,versions
 from .data import inventory,nested_subsets,identity,bounded_sample,gan_smoke_sample,runtime_yaml
 from .augmentation import classical,approved_composites,ReviewRequired
 from .metrics import evaluate
@@ -22,6 +22,11 @@ from .screening import settings_for
 def code_identity():
     files=sorted(list((ROOT/'src/study').glob('*.py'))+list((ROOT/'src/augmentation/hqgan').glob('*.py'))+[ROOT/'src/detection_pipeline.py',ROOT/'src/training_progress.py'])
     return identity({p.relative_to(ROOT).as_posix():sha256(p) for p in files})
+
+
+def training_settings(config,arm):
+    """The study's training recipe with the arm's own overrides (arms.<name>.training) applied."""
+    return {**config['training'],**config['arms'][arm].get('training',{})}
 
 
 def plan(config_path,output,smoke=False,gan_steps=None):
@@ -36,6 +41,11 @@ def plan(config_path,output,smoke=False,gan_steps=None):
         raise ValueError('Unsupported/empty model grid')
     if not config['arms'] or any(a['kind'] not in ('baseline','classical','hqgan') for a in config['arms'].values()):
         raise ValueError('Unsupported/empty detection arms; CHPDNet belongs to segmentation')
+    for arm in config['arms']:
+        augmentation=training_settings(config,arm).get('ultralytics_augmentation','none')
+        if augmentation not in ('none','standard'): raise ValueError('ultralytics_augmentation must be none or standard')
+        if augmentation!='none' and any(m['backend']!='ultralytics' for m in config['models'].values()):
+            raise ValueError('ultralytics_augmentation applies to Ultralytics models only')
     if smoke:
         config=copy.deepcopy(config)
         config['fractions']=[.05,.1]; config['seeds']=[0]
@@ -59,7 +69,7 @@ def plan(config_path,output,smoke=False,gan_steps=None):
     jobs=[{'id':f'{key}__{arm}__{model}','subset':key,'arm':arm,'model':model,'seed':subsets[key]['seed'],
            'fraction':subsets[key]['fraction']} for key,arm,model in itertools.product(subsets,config['arms'],config['models'])]
     out=resolve(output); out.mkdir(parents=True,exist_ok=False)
-    payload={'config':config,'experiment':experiment,'source_data':str(resolve(experiment['training']['data'])),
+    payload={'config':config,'experiment':experiment,'source_data':rel(experiment['training']['data']),
              'counts':counts,'names':names,'split_manifest_sha256':split_hash,'subsets':subsets,
              'jobs':jobs,'smoke':smoke,'code_identity':code_identity(),'environment':versions(),
              'platform':platform.platform(),'checkpoint_selection':'last epoch; validation is not used for cross-arm tuning',
@@ -119,7 +129,7 @@ def train_records(directory,payload,job):
             augmented=classical(real,arm,cache,job['seed'])
     else:
         review=directory/'gan'/job['subset']/'composites/review.json'
-        if not review.exists(): raise ReviewRequired(f'Missing reviewed HQGAN composites: {review}')
+        if not review.exists(): raise ReviewRequired(f'Missing reviewed HQGAN composites: {rel(review)}')
         augmented=approved_composites(review,payload['subsets'][job['subset']]['identity'],real,payload['smoke'])
         count=math.ceil(len(real)*arm['synthetic_ratio'])
         # Same deterministic prefix for every ratio/model. Never silently recycle images.
@@ -133,7 +143,7 @@ def save_preview(records,predictions,path,confidence,limit):
     from PIL import Image,ImageDraw
     path.mkdir(exist_ok=True)
     for i,row in enumerate(records[:limit]):
-        with Image.open(row['image_path']) as source: image=source.convert('RGB')
+        with Image.open(resolve(row['image_path'])) as source: image=source.convert('RGB')
         draw=ImageDraw.Draw(image)
         for c,x1,y1,x2,y2 in row['targets']:
             draw.rectangle((x1*image.width,y1*image.height,x2*image.width,y2*image.height),outline='lime',width=2)
@@ -183,12 +193,12 @@ def run(directory,device='auto',models=None,arms=None,limit=None,retry=False,fin
             if (out/'job.json').exists() and json.loads((out/'job.json').read_text())!=job_manifest:
                 raise ValueError('Training inputs changed after job started; create a new study')
             write_json(out/'job.json',job_manifest)
-            detector=Detector(config['models'][job['model']],payload['names'],config['training'],config['yolox'],device)
+            detector=Detector(config['models'][job['model']],payload['names'],training_settings(config,job['arm']),config['yolox'],device)
             train_complete=out/'training/train_complete.json'
             if train_complete.exists():
                 meta=json.loads(train_complete.read_text())
                 if sha256(meta['checkpoint'])!=meta['checkpoint_sha256']: raise ValueError('Trained checkpoint changed')
-                detector.load(meta['checkpoint'])
+                detector.load(resolve(meta['checkpoint']))
             else:
                 if finalize: raise ValueError('Cannot finalize an untrained cell')
                 data_yaml=runtime_yaml(out/'data',rows,evaluation_records(payload,'val'),[],payload['names'])
@@ -204,8 +214,8 @@ def run(directory,device='auto',models=None,arms=None,limit=None,retry=False,fin
             write_json(target.parent/'predictions.json',predictions)
             write_json(target,metrics)
             save_preview(eval_rows,predictions,target.parent/'previews',config['evaluation']['operating_confidence'],config['evaluation']['preview_count'])
-            status[job['id']]={'status':'complete','validation_metrics':str(out/'val/metrics.json'),
-                               'test_metrics':str(target) if finalize else previous.get('test_metrics')}
+            status[job['id']]={'status':'complete','validation_metrics':rel(out/'val/metrics.json'),
+                               'test_metrics':rel(target) if finalize else previous.get('test_metrics')}
             print(f'Complete {job["id"]} {split}: mAP50={metrics["map50"]:.4f}',flush=True)
         except ReviewRequired as exc:
             status[job['id']]={'status':'blocked_review','reason':str(exc)}

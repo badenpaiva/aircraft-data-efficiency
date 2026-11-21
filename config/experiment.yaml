@@ -1,4 +1,7 @@
-# Active SUTD v4. Provisional labels; whole capture units (videos, photo series) grouped before 70/10/20 re-split.
+# Active (since 2026-11-21): SUTD v4 relabelled in CVAT (docs/labeling_guide.md), source data/raw/sutd_v4_relabel_v1.
+# Same 983 images as config/experiment_sutd_v4.yaml (the original v4 labels); only boxes changed. 41 images whose boxes were all
+# removed are kept as verified backgrounds via the review CSV (see docs/prepare_detection.md).
+# The split is copied from sutd_v4_units so old- and new-label models are scored on the same images.
 project:
   name: aircraft-data-efficiency
   version: 0.1.0
@@ -17,9 +20,9 @@ seeds:
 - 1
 - 2
 datasets:
-  primary: sutd_v4
+  primary: sutd_v4_relabel_v1
   experiment_sources:
-  - sutd_v4
+  - sutd_v4_relabel_v1
   pool_supplementary: false
   unmapped_class_policy: exclude_images
   annotation_policy:
@@ -27,12 +30,13 @@ datasets:
     empty_labels: quarantine_until_verified
     review_ledger: docs/sutd_visual_review.json
   source_ids:
-    SUTD4: sutd_v4
+    SUTD4: sutd_v4_relabel_v1
   sources:
-    sutd_v4:
-      path: data/raw/aircraft_AI1.v4-983-images-70-20-10-ratio-without-augmentation.coco
+    sutd_v4_relabel_v1:
+      path: data/raw/sutd_v4_relabel_v1
       annotation: coco_boxes
       version: 4
+      relabel: v1 (CVAT, 2026-11-21; derived from sutd_v4, images byte-identical)
       license: CC BY 4.0 (export metadata)
       provenance: https://universe.roboflow.com/sutd-4mhea/aircraft_ai1; exported
         2024-04-06; 640x640 stretch; no export augmentation
@@ -45,22 +49,23 @@ datasets:
       class_map:
         missing-rivet: missing-rivet
         rust: rust
-        scractch: scratch
-        rust-scracth-missingrivet: UNMAPPED
+        scratch: scratch
 split:
   train_pool: 0.7
   val: 0.1
   test: 0.2
   split_seed: 1234
+  # Copy group splits from this earlier export (matched by image SHA-256) instead of re-balancing.
+  reuse_split_manifest: data/processed/sutd_v4_units/dataset/split_manifest.json
   stratify_by_source: false
 dedup:
   method: phash
   hamming_threshold: 5
 training:
   model: yolov8n.pt
-  data: data/processed/sutd_v4_units/dataset/data.yaml
+  data: data/processed/sutd_v4_relabel_v1_units/dataset/data.yaml
   project: results/detection
-  name: sutd_v4_baseline
+  name: sutd_v4_relabel_v1_baseline
   image_size: 640
   resize_policy: aspect_preserving_letterbox
   epochs: 30

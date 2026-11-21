@@ -13,9 +13,18 @@ import cv2
 import numpy as np
 import torch
 
-from detection_pipeline import resolve, sha256, torch_device, write_json
+from detection_pipeline import rel, resolve, sha256, torch_device, write_json
 from training_progress import Progress, attach_ultralytics_progress
 from .metrics import coco_metrics
+
+
+# training.ultralytics_augmentation. 'none' keeps library augmentation off, so study arms are the
+# only augmentation difference; 'standard' uses Ultralytics' own defaults (flips, HSV, translate,
+# scale, mosaic switched off for the last 10 epochs).
+ULTRALYTICS_AUGMENTATION={
+    'none':dict(hsv_h=0,hsv_s=0,hsv_v=0,degrees=0,translate=0,scale=0,shear=0,perspective=0,
+                flipud=0,fliplr=0,mosaic=0,mixup=0,cutmix=0,copy_paste=0,close_mosaic=0),
+    'standard':{}}
 
 
 def seed_all(seed,threads):
@@ -64,7 +73,9 @@ class Detector:
         output=Path(output); output.mkdir(parents=True,exist_ok=True)
         seed_all(seed,self.settings['cpu_threads'])
         started=time.perf_counter()
-        if self.device.startswith('cuda'): torch.cuda.reset_peak_memory_stats(self.device)
+        if self.device.startswith('cuda'):
+            torch.cuda.init()  # resetting the peak counter before CUDA starts raises "Invalid device argument"
+            torch.cuda.reset_peak_memory_stats(self.device)
         if self.spec['backend']=='ultralytics':
             from ultralytics import YOLO
             checkpoint=output/'weights/last.pt'
@@ -85,9 +96,8 @@ class Detector:
                     seed=seed,deterministic=True,optimizer=self.settings['optimizer'],lr0=self.settings['learning_rate'],
                     # Mixed precision is requested from the recipe; Ultralytics itself turns it off
                     # on the CPU and on GPUs where its check finds it unreliable.
-                    patience=0,amp=bool(self.settings.get('amp',False)),cache=False,plots=True,save=True,val=True,close_mosaic=0,
-                    hsv_h=0,hsv_s=0,hsv_v=0,degrees=0,translate=0,scale=0,shear=0,perspective=0,
-                    flipud=0,fliplr=0,mosaic=0,mixup=0,cutmix=0,copy_paste=0,multi_scale=0)
+                    patience=0,amp=bool(self.settings.get('amp',False)),cache=False,plots=True,save=True,val=True,
+                    multi_scale=0,**ULTRALYTICS_AUGMENTATION[self.settings.get('ultralytics_augmentation','none')])
             self.model=YOLO(str(checkpoint))
             parameters=sum(p.numel() for p in self.model.model.parameters())
             initial_weights=self.spec['weights']
@@ -96,7 +106,7 @@ class Detector:
             checkpoint,parameters,init_hash=self._train_yolox(train_rows,val_rows,output,seed)
         else: raise ValueError('Unsupported detector backend')
         metadata={'train_time_sec':time.perf_counter()-started,'parameters':parameters,
-            'checkpoint':str(checkpoint.resolve()),'checkpoint_sha256':sha256(checkpoint),
+            'checkpoint':rel(checkpoint),'checkpoint_sha256':sha256(checkpoint),
             'checkpoint_bytes':checkpoint.stat().st_size,'selection':'last completed epoch, fixed epoch budget',
             'initial_weights_sha256':init_hash,'device':self.device,'smoke':smoke,
             'peak_cuda_allocated_bytes':torch.cuda.max_memory_allocated(self.device) if self.device.startswith('cuda') else None,
@@ -106,7 +116,7 @@ class Detector:
         return metadata
 
     def _preprocess(self,row):
-        image=cv2.imread(row['image_path'])
+        image=cv2.imread(str(resolve(row['image_path'])))
         if image is None: raise ValueError('Unreadable image')
         h,w=image.shape[:2]; size=self.settings['image_size']; ratio=min(size/h,size/w)
         canvas=np.full((size,size,3),114,dtype=np.uint8)
@@ -193,10 +203,10 @@ class Detector:
             kwargs={'imgsz':self.settings['image_size'],'device':self.device,'conf':settings['confidence_floor'],
                     'iou':settings['nms_iou'],'max_det':settings['max_detections'],'verbose':False,'save':False}
             # Do not override YOLO26's native head choice; checkpoint/installed version are recorded.
-            self.model.predict(records[0]['image_path'],**kwargs)
+            self.model.predict(str(resolve(records[0]['image_path'])),**kwargs)
             for row in records:
                 synchronize(self.device); started=time.perf_counter()
-                result=self.model.predict(row['image_path'],**kwargs)[0]
+                result=self.model.predict(str(resolve(row['image_path'])),**kwargs)[0]
                 synchronize(self.device); timings.append((time.perf_counter()-started)*1000)
                 ps=[[int(c),float(s),*np.clip(box,0,1).tolist()] for c,s,box in zip(
                     result.boxes.cls.cpu().tolist(),result.boxes.conf.cpu().tolist(),result.boxes.xyxyn.cpu().numpy())]

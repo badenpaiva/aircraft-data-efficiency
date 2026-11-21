@@ -4,9 +4,9 @@ The project uses **SUTD aircraft_AI1 v4**, exported in COCO format from [aircraf
 
 | Item | Location or value |
 |---|---|
-| Raw source | `data/raw/aircraft_AI1.v4-983-images-70-20-10-ratio-without-augmentation.coco` |
-| Prepared export | `data/processed/sutd_v4_units` (capture-unit split, active). `data/processed/sutd_v4` is the earlier similarity-only split used by the completed studies; keep it. |
-| Detector dataset YAML | `data/processed/sutd_v4_units/dataset/data.yaml` |
+| Raw source | `data/raw/sutd_v4_relabel_v1` (CVAT relabel, active). The original Roboflow download `data/raw/aircraft_AI1.v4-983-images-70-20-10-ratio-without-augmentation.coco` is configured in `config/experiment_sutd_v4.yaml`. |
+| Prepared export | `data/processed/sutd_v4_relabel_v1_units` (active, since 21 November 2026). `data/processed/sutd_v4_units` holds the same split with the original labels and backs the studies up to `20261118_*`; keep it. |
+| Detector dataset YAML | `data/processed/sutd_v4_relabel_v1_units/dataset/data.yaml` |
 | Full-pool diagnostic GAN patches | `data/interim/sutd_v4_gan_patches` |
 | Dataset configuration | `config/experiment.yaml` |
 | Classes | `missing-rivet`, `rust`, `scratch` |
@@ -42,7 +42,21 @@ Preparation writes manifests, counts, grouping, hashes, candidate labels and a r
 
 ## Real-image label review
 
-The active dataset labels are provisional. Manual certification uses the preparation `review.csv`, recording reviewer, action, domain, label completeness, visible targets, grouping and unaugmented-source checks. Empty images also need verified-background status. COCO corrections belong in a separately versioned source export.
+The active dataset labels are provisional. Box-level fixes follow the [labelling guide](labeling_guide.md) and its CVAT round trip (`tools/relabel_cvat.py`), which writes a new versioned source under `data/raw`. Manual certification uses the preparation `review.csv`, recording reviewer, action, domain, label completeness, visible targets, grouping and unaugmented-source checks. Empty images also need verified-background status. COCO corrections belong in a separately versioned source export.
+
+### Relabel v1 (21 November 2026)
+
+`data/raw/sutd_v4_relabel_v1` is the first CVAT relabel: the same 983 images with 6,458 boxes (1,843 of the 5,515 v4 boxes kept unchanged). Its configuration is `config/experiment.yaml` (the active one) and its export is `data/processed/sutd_v4_relabel_v1_units`.
+
+- **Same split.** `split.reuse_split_manifest` copies each image's split from `sutd_v4_units` by SHA-256, so old- and new-label models are evaluated on the same images. Without it the greedy balancer would re-split, because it balances on class presence. The 38 groups and 683/106/194 split are identical.
+- **Backgrounds.** 41 images lost all their boxes in review. They are approved as verified backgrounds in `config/reviews/sutd_v4_relabel_v1_backgrounds.csv`; everything else is provisional, as before.
+- **Rebuild.** Scan once to get `review.csv`, then export with the approvals:
+
+```powershell
+.\.venv\Scripts\python.exe tools/prepare_detection.py --config config/experiment.yaml --reviews config/reviews/sutd_v4_relabel_v1_backgrounds.csv --output data/processed/sutd_v4_relabel_v1_units --export
+```
+
+The approvals bind to image, label and schema hashes, so a further relabel needs a fresh scan and CSV.
 
 After review, enable `require_domain_and_completeness_review` in a new dataset configuration and pass the completed CSV with `--reviews` when preparing a new output. Approvals bind to source and schema hashes. Do not silently change the data beneath an existing experiment.
 

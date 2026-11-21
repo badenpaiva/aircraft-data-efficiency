@@ -121,6 +121,27 @@ class PreparationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'No approved'):
                 export_reviewed(root,records,config,root/'strict')
 
+    def test_reuse_split_manifest_copies_earlier_split(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); config=self.fixture(root)
+            config['datasets']['annotation_policy']['require_domain_and_completeness_review']=False
+            records,_=scan(root,config,root/'first')
+            export_reviewed(root,records,config,root/'first')
+            earlier=json.loads((root/'first/dataset/split_manifest.json').read_text())
+            # A different but group-consistent split, so a copy cannot pass by coincidence.
+            swap={'val':'test','test':'val','train':'train'}
+            wanted=[{**r,'split':swap[r['split']]} for r in earlier]
+            (root/'wanted.json').write_text(json.dumps(wanted))
+            config['split']['reuse_split_manifest']='wanted.json'
+            (root/'second').mkdir(); (root/'third').mkdir()
+            export_reviewed(root,records,config,root/'second')
+            copied=json.loads((root/'second/dataset/split_manifest.json').read_text())
+            self.assertEqual({r['image_sha256']:r['split'] for r in copied},{r['image_sha256']:r['split'] for r in wanted})
+            self.assertIn('copied by image SHA-256',json.loads((root/'second/dataset/counts.json').read_text())['split_method'])
+            (root/'wanted.json').write_text(json.dumps(wanted[1:]))
+            with self.assertRaisesRegex(ValueError,'cannot place group'):
+                export_reviewed(root,records,config,root/'third')
+
     def test_scan_review_export_preserves_raw_and_groups(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); config=self.fixture(root)

@@ -35,17 +35,19 @@ $python = '.\.venv\Scripts\python.exe'
 & $python scripts/setup_detection_study.py
 ```
 
-- **Data is not in git.** Copy `data/processed/sutd_v4_units` from the machine that prepared it; the export holds its own images and works from any location. The raw download under `data/raw/` is only needed to rebuild the export.
+- **Data is not in git.** Copy `data/processed/sutd_v4_relabel_v1_units` (the active export) from the machine that prepared it; the export holds its own images and works from any location. The raw download under `data/raw/` is only needed to rebuild the export.
 - **CUDA build.** `cu126` is PyTorch's CUDA 12.6 build; its [previous-versions page](https://pytorch.org/get-started/previous-versions/) lists the builds available for 2.14.1. Pick one your driver supports.
 - **Setup** downloads the detector weights and ends with one line saying whether PyTorch can use a GPU. If it says no, runs fall back to the CPU and take many times longer.
 - **Device.** Every command takes `--device`; the default `auto` uses the first CUDA GPU when there is one. A resumed run must use the device it started on. GPU runs are not bit-for-bit repeatable.
-- **Memory.** YOLO26m at batch 8 and 640px has not been run on a GPU here. If it runs out of memory, lower `training.batch_size` in `config/detection_study.yaml` before planning; the value applies to both detectors. Set `training.workers` to 0 if data loading misbehaves.
+- **Memory.** YOLO26m at batch 8 and 640px has not been run on a GPU here. If it runs out of memory, lower `training.batch_size` in the study config before planning; the value applies to both detectors. Set `training.workers` to 0 if data loading misbehaves.
 
 ```powershell
-# Use a new output directory for each new plan.
-$source = 'results/studies/sutd_units_v2'
-& $python scripts/detection_study.py plan --config config/detection_study.yaml --output $source
+# One config per study, named <YYYYMMDD>_<dataset>_<purpose> (purpose: smoke, pilot or main).
+$source = 'results/studies/20261117_sutdv4_pilot'
+& $python scripts/detection_study.py plan --config config/studies/20261117_sutdv4_pilot.yaml
 ```
+
+The study folder takes the config's name (`--output` overrides it; `--smoke` plans go under `results/studies/smoke/`). Studies derived from another study append `__<what>`, e.g. `20261117_sutdv4_pilot__wp-s0`. Saved paths are relative to the repo root, so the repo can be moved or copied without breaking its studies.
 
 Plans freeze settings, source identities, subsets, model-weight hashes and implementation identity. Do not edit a saved `plan.json`. Use a new plan when changing data, code or methods.
 
@@ -62,15 +64,15 @@ Rerun the same command after an interruption. Completed GANs and candidate queue
 For a single-class pilot outside a study:
 
 ```powershell
-& $python scripts/prepare_hqgan.py --output data/interim/sutd_v4_units_gan_patches
+& $python scripts/prepare_hqgan.py --output data/interim/sutd_v4_relabel_v1_units_gan_patches
 & $python scripts/train_hqgan.py --class-name rust --steps 20000 --name pilot_rust
 ```
 
 ## Prepare synthetic training images
 
 ```powershell
-$study = 'results/studies/sutd_units_v2_core_seed0'
-& $python scripts/whole_patch_study.py prepare --source $source --output $study --seed 0
+& $python scripts/whole_patch_study.py prepare --source $source --seed 0
+$study = "${source}__wp-s0"
 ```
 
 Preparation verifies candidate and checkpoint identities, selects only technical-pass candidates, requires at least one passing candidate for every class, and creates enough composites for ratio 2. It preserves real-image labels and adds the core of each inserted patch as an approximate defect box; the core follows from the GAN's crop rule (see [HQGAN design](hqgan.md#crops-placement-and-labels)). Patches may be reused at different placements; finished composites are not duplicated to fill quotas. Lower ratios use nested deterministic prefixes of the same composite pool.

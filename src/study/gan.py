@@ -8,7 +8,7 @@ import torch
 import yaml
 from PIL import Image,ImageDraw
 
-from detection_pipeline import resolve,sha256,write_json
+from detection_pipeline import rel,resolve,sha256,write_json
 from augmentation.hqgan.data import prepare_patches
 from augmentation.hqgan.training import METHOD,PatchDataset,train,save_samples,sampling_generator
 from .runner import load_plan,subset_records
@@ -47,7 +47,7 @@ def train_gans(directory,device='auto',subset=None,limit=None):
             completion=output/'completion.json'
             imports=json.loads((root/'imports.json').read_text()) if (root/'imports.json').exists() else {}
             if name in imports:
-                ckpt=Path(imports[name]['checkpoint'])
+                ckpt=resolve(imports[name]['checkpoint'])
                 if sha256(ckpt)!=imports[name]['sha256']: raise ValueError('Imported checkpoint changed')
             elif not completion.exists() or json.loads(completion.read_text())['status']!='complete':
                 train(dataset,settings,output,plan['config']['gan']['steps'],device,plan['smoke'],resume=ckpt.exists())
@@ -62,8 +62,8 @@ def train_gans(directory,device='auto',subset=None,limit=None):
                 write_json(sample_dir/'samples.json',images)
             for i,row in enumerate(json.loads((sample_dir/'samples.json').read_text())):
                 if sha256(sample_dir/row['image'])!=row['sha256']: raise ValueError('Generated candidate changed')
-                candidates.append({'id':f'{name}_{i:05d}','path':str((sample_dir/row['image']).resolve()),
-                    'sha256':row['sha256'],'class_id':cid,'class_name':name,'checkpoint':str(ckpt.resolve()),
+                candidates.append({'id':f'{name}_{i:05d}','path':rel(sample_dir/row['image']),
+                    'sha256':row['sha256'],'class_id':cid,'class_name':name,'checkpoint':rel(ckpt),
                     'checkpoint_sha256':sha256(ckpt),'gan_identity':dataset.identity,
                     'approved':False,'reviewer':'','defect_present':False,'class_correct':False,'defect_box_xyxy':None})
             checkpoints.append({'class_name':name,'checkpoint_sha256':sha256(ckpt)})
@@ -90,7 +90,7 @@ def proposals(directory,key):
     index={r['export_stem']:r for r in records}
     for i,p in enumerate(placements):
         row=index[p['background_stem']]
-        with Image.open(row['image_path']) as source: image=source.convert('RGB')
+        with Image.open(resolve(row['image_path'])) as source: image=source.convert('RGB')
         draw=ImageDraw.Draw(image); x,y,w,h=p['rectangle_xywh']
         draw.rectangle([x,y,x+w,y+h],outline='red',width=3)
         draw.text((x,y),p['id']+' '+p['candidate_id'],fill='red')
@@ -182,5 +182,5 @@ def import_checkpoint(directory,key,checkpoint_path):
     if ckpt['identity']!=dataset.identity:
         raise ValueError('GAN was trained on different real data; importing would invalidate the scarcity comparison')
     file=root/'imports.json'; imports=json.loads(file.read_text()) if file.exists() else {}
-    imports[dataset.identity['class_name']]={'checkpoint':str(checkpoint_path),'sha256':sha256(checkpoint_path)}
+    imports[dataset.identity['class_name']]={'checkpoint':rel(checkpoint_path),'sha256':sha256(checkpoint_path)}
     write_json(file,imports); return file

@@ -9,7 +9,7 @@ import numpy as np
 import yaml
 from PIL import Image
 
-from detection_pipeline import check_dataset, sha256, write_json
+from detection_pipeline import check_dataset, rel, resolve, sha256, write_json
 
 
 def identity(value):
@@ -33,7 +33,7 @@ def inventory(data, experiment):
                     min(cx-w/2,cy-h/2) >= -1e-6 and max(cx+w/2,cy+h/2) <= 1+1e-6):
                 raise ValueError(f'Invalid geometry: {label}')
             boxes.append([int(cid),max(0,cx-w/2),max(0,cy-h/2),min(1,cx+w/2),min(1,cy+h/2)])
-        result.append({**row,'image_path':str(image),'label_path':str(label),
+        result.append({**row,'image_path':rel(image),'label_path':rel(label),
                        'width':width,'height':height,'targets':boxes})
     return result,counts,runtime['names'],sha256(data.parent/'split_manifest.json')
 
@@ -134,7 +134,8 @@ def runtime_yaml(output, train, val, test, names):
     paths = {}
     for split,rows in [('train',train),('val',val),('test',test)]:
         file = output/(split+'.txt')
-        file.write_text(''.join(r['image_path']+'\n' for r in rows),encoding='utf-8')
+        # Runtime-only file: Ultralytics needs absolute paths, and it is rebuilt for every run.
+        file.write_text(''.join(f"{resolve(r['image_path'])}\n" for r in rows),encoding='utf-8')
         paths[split] = str(file.resolve())
     path = output/'data.yaml'
     path.write_text(yaml.safe_dump({'path':str(output.resolve()),'names':names,**paths}),encoding='utf-8')

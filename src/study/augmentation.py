@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from detection_pipeline import sha256, write_json
+from detection_pipeline import rel, resolve, sha256, write_json
 from augmentation.hqgan.data import crop_settings, margin_pixels
 from .data import identity,target_label
 from .metrics import iou
@@ -22,7 +22,7 @@ def export_image(output, stem, image, targets, source, provenance):
     file = output/'images'/(stem+'.png'); label = output/'labels'/(stem+'.txt')
     if not cv2.imwrite(str(file),image): raise OSError(f'Cannot write {file}')
     label.write_text(target_label(targets))
-    return {**source,'export_stem':stem,'image_path':str(file.resolve()),'label_path':str(label.resolve()),
+    return {**source,'export_stem':stem,'image_path':rel(file),'label_path':rel(label),
         'image_sha256':sha256(file),'export_label_sha256':sha256(label),'targets':targets,
         'width':image.shape[1],'height':image.shape[0],'augmentation':provenance,'split':'train'}
 
@@ -32,7 +32,7 @@ def classical(records, settings, output, seed):
     output.mkdir(parents=True,exist_ok=False)
     rng = np.random.default_rng(seed); result = []
     for row in records:
-        image = cv2.imread(row['image_path']); h,w = image.shape[:2]
+        image = cv2.imread(str(resolve(row['image_path']))); h,w = image.shape[:2]
         for repetition in range(settings['copies_per_real']):
             angle = float(rng.uniform(-settings['degrees'],settings['degrees']))
             flip = bool(rng.random() < settings['flip_probability'])
@@ -157,7 +157,7 @@ def blend(records, candidate_file, placement_file, subset_identity, output, allo
     output = Path(output); output.mkdir(parents=True,exist_ok=False); result=[]
     for p in valid:
         bg=backgrounds[p['background_stem']]; sample=candidates[p['candidate_id']]
-        background=cv2.imread(bg['image_path']); source=cv2.imread(sample['path'])
+        background=cv2.imread(str(resolve(bg['image_path']))); source=cv2.imread(str(resolve(sample['path'])))
         x,y,w,h=p['rectangle_xywh']
         out=paste_patch(background,source,p)
         bx1,by1,bx2,by2=turned_box(sample['defect_box_xyxy'],p.get('quarter_turn',False))

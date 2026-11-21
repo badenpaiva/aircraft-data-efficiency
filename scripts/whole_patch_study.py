@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import cv2
-from detection_pipeline import resolve, sha256, write_json
+from detection_pipeline import rel, resolve, sha256, write_json
 from study import runner
 from study.augmentation import export_image, paste_patch, propose_placements
 from study.data import identity
@@ -100,8 +100,8 @@ def make_composites(source, output, payload, key):
         candidate = candidates[placement['candidate_id']]
         x, y, w, h = placement['rectangle_xywh']
         cx, cy, cw, ch = placement['core_box_xywh']
-        background = cv2.imread(bg['image_path'])
-        patch = cv2.imread(candidate['path'])
+        background = cv2.imread(str(resolve(bg['image_path'])))
+        patch = cv2.imread(str(resolve(candidate['path'])))
         if background is None or patch is None:
             raise ValueError('Unreadable blend input')
         blended = paste_patch(background, patch, placement)
@@ -122,7 +122,9 @@ def make_composites(source, output, payload, key):
 
 
 def prepare(source, output, seed):
-    source, output = resolve(source), resolve(output)
+    source = resolve(source)
+    # Naming convention: a derived study is <parent>__wp-s<seed>, next to its parent.
+    output = resolve(output) if output else source.with_name(f'{source.name}__wp-s{seed}')
     if source == output:
         raise ValueError('Use a separate exploratory output directory')
     payload = runner.load_plan(source)
@@ -151,7 +153,7 @@ def prepare(source, output, seed):
     derived['subsets'] = {k: derived['subsets'][k] for k in keys}
     derived['jobs'] = [j for j in derived['jobs'] if j['subset'] in keys and j['arm'] in derived['config']['arms']]
     derived['counts']['quality'] = NOTE
-    derived['whole_patch'] = {'method': METHOD, 'note': NOTE, 'source_study': str(source),
+    derived['whole_patch'] = {'method': METHOD, 'note': NOTE, 'source_study': rel(source),
                              'source_plan_identity': payload['plan_identity'],
                              'script_sha256': sha256(__file__), 'manifest_hashes': manifests}
     derived['plan_identity'] = identity(derived)
@@ -190,7 +192,7 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     p = commands.add_parser('prepare')
     p.add_argument('--source', required=True)
-    p.add_argument('--output', required=True)
+    p.add_argument('--output', help='Default: <source>__wp-s<seed> next to the source study')
     p.add_argument('--seed', type=int, default=0)
     p = commands.add_parser('run')
     p.add_argument('--study', required=True)

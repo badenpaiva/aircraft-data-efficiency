@@ -6,8 +6,13 @@ The code was cleaned up for one final study; see [final study plan](final_study_
 [pipeline](pipeline.md). No study has been run with the new code yet. Next:
 
 1. On the GPU machine: `python -m pytest -q`, then the CPU smoke study.
-2. Confirm the analysis in `config/detection_study.yaml` (`statistics`): the primary family, the
-   secondary family and the 0.02 margin. It is frozen at `plan`.
+2. The analysis in `config/detection_study.yaml` (`statistics`) is confirmed as written (6 December):
+   - primary family: HQGAN − baseline at ratios 0.5, 1 and 2;
+   - secondary family: HQGAN − copy-paste and HQGAN − classical at each ratio, plus copy-paste and
+     classical against baseline;
+   - equivalence margin: ±0.02 mAP50.
+
+   `plan` freezes it.
 3. Plan and run the final study in the order in [pipeline](pipeline.md#run-order).
 4. Before the GPU machine goes, copy off `results/`, `data/interim/` and `data/processed/`, which are not
    in git.

@@ -50,6 +50,15 @@ def load_yolox(settings,n_classes):
     return exp.get_model()
 
 
+def loadable(checkpoint):
+    """True if a saved checkpoint can be read at all (a truncated file raises on load)."""
+    try:
+        torch.load(checkpoint,map_location='cpu',weights_only=False)
+        return True
+    except Exception:
+        return False
+
+
 class Detector:
     def __init__(self,spec,names,settings,yolox_settings,device):
         self.spec,self.names,self.settings,self.yolox_settings=spec,names,settings,yolox_settings
@@ -79,6 +88,14 @@ class Detector:
         if self.spec['backend']=='ultralytics':
             from ultralytics import YOLO
             checkpoint=output/'weights/last.pt'
+            if checkpoint.exists() and not loadable(checkpoint):
+                # An interruption during Ultralytics' save leaves a truncated last.pt that can never
+                # resume. Keep it for inspection and train this cell again from the start.
+                attempt=1
+                while output.with_name(f'{output.name}_unreadable_{attempt}').exists(): attempt+=1
+                aside=output.with_name(f'{output.name}_unreadable_{attempt}')
+                output.rename(aside); output.mkdir(parents=True)
+                print(f'Unreadable checkpoint moved to {aside}; restarting this cell',flush=True)
             if checkpoint.exists():
                 model=YOLO(str(checkpoint))
                 attach_ultralytics_progress(model)

@@ -59,6 +59,24 @@ class ResumeTests(unittest.TestCase):
             self.assertEqual((full/'sheets/step_000002.png').read_bytes(), (resumed/'sheets/step_000002.png').read_bytes())
             self.assertEqual((full/'sample_0000.png').read_bytes(), (resumed/'sample_0000.png').read_bytes())
 
+    def test_strip_training_checks_the_patch_shape_and_discriminator(self):
+        settings = yaml.safe_load((ROOT / 'config/hqgan_sutd_rivet_strips_b16.yaml').read_text())
+        settings.update(width=1/32, batch_size=2, checkpoint_every=1)
+
+        class Strips(FixtureDataset):
+            shape = (32, 128)
+            identity = {'fixture': 'strips', 'crop': {'strip_aspect': 4}}
+
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, 'projected'):
+                train(Strips(), {**settings, 'discriminator': 'learned'}, Path(directory)/'a', 1, 'cpu', smoke=True)
+            wrong = Strips(); wrong.shape = (64, 64)
+            with self.assertRaisesRegex(ValueError, 'image shape'):
+                train(wrong, settings, Path(directory)/'b', 1, 'cpu', smoke=True)
+            square = Strips(); square.identity = {'fixture': 'strips', 'crop': {}}
+            with self.assertRaisesRegex(ValueError, 'strip_aspect'):
+                train(square, settings, Path(directory)/'c', 1, 'cpu', smoke=True)
+
     def test_discriminator_and_generator_steps_both_use_train_mode_fakes(self):
         from unittest.mock import patch
         from augmentation.hqgan import training

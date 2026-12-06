@@ -95,15 +95,33 @@ def channels(width, base):
     return max(4, round(base*width))
 
 
+ASPECTS = {1:1, 4:2}  # width:height ratio -> factor k; a level of nominal size r is (r/k) x (r*k)
+
+
+def aspect_factor(aspect):
+    if isinstance(aspect, bool) or aspect not in ASPECTS:
+        raise ValueError(f'aspect must be one of {sorted(ASPECTS)}')
+    return ASPECTS[aspect]
+
+
+def output_shape(resolution, aspect=1):
+    """(height, width) of a generator image: the same pixel count as resolution x resolution."""
+    k = aspect_factor(aspect)
+    return resolution//k, resolution*k
+
+
 class Generator(nn.Module):
-    def __init__(self, resolution=128, latent_dim=256, width=1.0, hsc_alpha=1.0, hsc_magnitude=True):
+    """aspect 4 gives strips (32x128 at resolution 64) with exactly the square model's layers:
+    every feature map keeps its pixel count and only changes shape, so HSC and Haar still see even sides."""
+    def __init__(self, resolution=128, latent_dim=256, width=1.0, hsc_alpha=1.0, hsc_magnitude=True, aspect=1):
         super().__init__()
         if resolution not in (64, 128):
             raise ValueError('Only 64 and 128 pixel generators are supported')
-        self.latent_dim, self.resolution = latent_dim, resolution
+        k = aspect_factor(aspect)
+        self.latent_dim, self.resolution, self.aspect = latent_dim, resolution, aspect
         sizes = {4:2048, 8:1024, 16:512, 32:256, 64:256, 128:128}
         c = {r:channels(width, v) for r,v in sizes.items()}
-        self.initial = nn.Sequential(nn.ConvTranspose2d(latent_dim, c[4]*2, 4),
+        self.initial = nn.Sequential(nn.ConvTranspose2d(latent_dim, c[4]*2, (4//k, 4*k)),
                                      nn.BatchNorm2d(c[4]*2), nn.GLU(dim=1))
         self.blocks = nn.ModuleDict({str(r):nn.Sequential(nn.Upsample(scale_factor=2, mode='nearest'),
                     nn.Conv2d(c[r//2], c[r]*2, 3, padding=1), nn.BatchNorm2d(c[r]*2), nn.GLU(dim=1))
@@ -178,7 +196,11 @@ def diff_augment(x, policy):
         x = (x-mean)*(torch.rand(n,1,1,1, device=x.device)+0.5) + mean
     if 'translation' in policy:
         h, w = x.shape[-2:]
-        shift = torch.randint(-(h//8), h//8+1, (n,2), device=x.device)
+        if h == w:
+            shift = torch.randint(-(h//8), h//8+1, (n,2), device=x.device)
+        else:  # strips: up to an eighth of each side
+            shift = torch.cat([torch.randint(-(h//8), h//8+1, (n,1), device=x.device),
+                               torch.randint(-(w//8), w//8+1, (n,1), device=x.device)], dim=1)
         ys = (torch.arange(h, device=x.device)[None]+shift[:,:1]).clamp(0, h-1)
         xs = (torch.arange(w, device=x.device)[None]+shift[:,1:]).clamp(0, w-1)
         # Edge pixels repeat rather than wrap; zero padding would add a border the real crops lack.
@@ -207,12 +229,15 @@ class ProjectedDiscriminator(nn.Module):
     TAPS = {64:(2, 24), 32:(3, 40), 16:(5, 112), 8:(7, 320)}  # pyramid size: (stage index, channels) at 256px
     MIXED = {64:64, 32:128, 16:256, 8:512}  # Projected-GAN's mixed channel widths
 
-    def __init__(self, ahd=None, pretrained=True, augment=()):
+    def __init__(self, ahd=None, pretrained=True, augment=(), aspect=1):
         super().__init__()
         unknown = set(augment) - {'color', 'translation', 'cutout'}
         if unknown:
             raise ValueError(f'Unknown DiffAugment policy: {sorted(unknown)}')
         self.augment = tuple(augment)
+        # Strips are resized to 128x512 (aspect 4), the pixel count of 256x256, so every pyramid
+        # level keeps its pixel count and each head still ends in 16 logits (2x8 instead of 4x4).
+        self.input_size = output_shape(256, aspect)
         from torchvision.models import efficientnet_b0, EfficientNet_B0_Weights
         weights = EfficientNet_B0_Weights.IMAGENET1K_V1 if pretrained else None
         self.backbone = efficientnet_b0(weights=weights).features[:8]
@@ -256,7 +281,7 @@ class ProjectedDiscriminator(nn.Module):
             images = diff_augment(images, self.augment)
         if diffuse:
             images = self.ahd(images)
-        x = F.interpolate((images+1)/2, size=(256,256), mode='bilinear', align_corners=False)
+        x = F.interpolate((images+1)/2, size=self.input_size, mode='bilinear', align_corners=False)
         x = (x-self.mean)/self.std
         features = {}
         for i, stage in enumerate(self.backbone):
@@ -266,7 +291,7 @@ class ProjectedDiscriminator(nn.Module):
                     features[r] = self.ccm[str(r)](x)
         top = {8:features[8]}
         for r in (16,32,64):
-            top[r] = features[r] + F.interpolate(self.csm[str(r)](top[r//2]), size=(r,r), mode='bilinear', align_corners=False)
+            top[r] = features[r] + F.interpolate(self.csm[str(r)](top[r//2]), size=features[r].shape[-2:], mode='bilinear', align_corners=False)
         return torch.cat([self.heads[str(r)](top[r]).flatten(1) for r in (64,32,16,8)], dim=1)
 
 

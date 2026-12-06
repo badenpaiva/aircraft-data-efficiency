@@ -1,5 +1,30 @@
 # Next steps
 
+## Update, 2 December 2026: the full study for the paper
+
+The GPU machine is available until 10 December; the paper is due on 20 December.
+
+**What the long study's whole-patch runs showed (seed 0, `tools/paired_bootstrap.py`).** At 100% data, HQGAN composites cut missing-rivet AP50 by 0.05–0.06 in every cell (p ≤ 0.004). Rust and scratch held up or gained, and beat classical augmentation in 6 of 8 cells. The rivet loss has a clear cause. Real rivet boxes are runs of holes: about a third are under 2:1, a third are 2–8:1, and a third are longer than 8:1, typically about 6 px wide. The square GAN only saw the 35% of boxes with a 32 px short side, mostly near-square ones, and its patches were then squeezed into thin boxes. Two further biases: at a fixed 100 epochs, augmented arms took 1.5–3× the optimizer steps of the baseline, and scores come from the last epoch, after the validation peak.
+
+**Changes (study `20261202_sutdv4relabel_full`, config `config/studies/20261202_sutdv4relabel_full.yaml`).**
+
+- **Strip generator for missing-rivet** (`config/hqgan_sutd_rivet_strips_b16.yaml`): 32×128 images, the same layers and pixel count as the 64 px model (`aspect: 4`). Every rivet box of at least 2:1 trains it, cut into segments of about 4:1 (`strip_segments`). That gives 3,135 training crops at 100%, against 558. Rust and scratch keep the square GAN; `gan.class_configs` selects the generator per class.
+- **Composites v4** (`scripts/whole_patch_study.py`): rivets are pasted as runs, one patch per segment, labelled as one box. Each HQGAN arm names its source. `candidates: real` is a copy-paste control: the real training crops, pasted into the same placements as the GAN arm. v3 is kept as `results/studies/20261121_sutdv4relabel_long__wpskin-s0/whole_patch_study_v3_skin.py`.
+- **Step-matched epochs:** 100 / (1 + added images per real image), set per arm in the config.
+- **Truncated `last.pt`:** the cell restarts and keeps the broken folder as `<run>_unreadable_N`. This is what lost two long-study cells.
+- `whole_patch_study.py run --finalize-test` evaluates the test split once, at the end.
+- Rust/scratch GANs for all six subsets are imported from the long study. The rivet pilot (`results/hqgan/pilot_rivet_strips_s0_f10000`) matches the study's seed0_f10000 settings and data, so it can be imported as is.
+
+**Run order** (one GPU job at a time; each step resumes):
+
+1. `python scripts/detection_study.py run --study results/studies/20261202_sutdv4relabel_full --arms baseline_stdaug classical_light` (about 8 h).
+2. After the pilot passes its sheet check: `python scripts/detection_study.py import-gan --study results/studies/20261202_sutdv4relabel_full --subset seed0_f10000 --checkpoint results/hqgan/pilot_rivet_strips_s0_f10000/last.pt`, then `python scripts/detection_study.py gan --study results/studies/20261202_sutdv4relabel_full` (5 rivet GANs, about 16 h; candidates for the rest).
+3. For seeds 0, 1 and 2: `python scripts/whole_patch_study.py prepare --source results/studies/20261202_sutdv4relabel_full --seed N`, check a sheet of composites, then `python scripts/whole_patch_study.py run --study results/studies/20261202_sutdv4relabel_full__wp-sN` (about 8 h for all seeds).
+4. Analysis on validation: `tools/paired_bootstrap.py` plus seed-level paired tests. Then test once: `detection_study.py finalize-test` on the main study and `whole_patch_study.py run --finalize-test` on each `__wp-sN`.
+5. Before 10 December, copy `results/`, `data/interim/` and `data/processed/` off the machine. `data/` and checkpoints are not in git.
+
+Changing `src/study` or `src/augmentation/hqgan` makes `runner.load_plan` refuse existing studies. The long study and its whole-patch studies are now records; their predictions remain readable by `tools/paired_bootstrap.py`.
+
 ## Update, 21 November 2026: relabel v1 and the long-budget study
 
 - **Relabel v1 is the active dataset** (`config/experiment.yaml`, export `data/processed/sutd_v4_relabel_v1_units`). The original labels are in `config/experiment_sutd_v4.yaml`. On the same validation images and new labels, yolo26n trained on the relabel beat the old-label models in all four cells over three seeds, by +0.069 (baseline) and +0.087 (library augmentation) mAP50 at 100% data (`tools/compare_relabel.py`). Absolute scores are still low: the best is 0.164.
@@ -11,7 +36,7 @@ Run order. Each step resumes after an interruption.
 1. Real-only and classical cells, which need no GAN: `detection_study.py run --study results/studies/20261121_sutdv4relabel_long --arms baseline_stdaug classical_light`.
 2. GAN pilot, one subset (three classes, about 10 h): `detection_study.py gan --study ... --subset seed0_f10000`. Look at `sheets/` and at `diffusion_horizon` in `losses.jsonl` before going on. If the samples are not recognisable defects, stop here: the remaining 48 GAN hours would be wasted. A horizon pinned at 500 means the AHD ceiling needs raising (see [HQGAN design](hqgan.md)).
 3. Remaining GANs: the same command without `--subset`.
-4. Candidate review, placement and blending per subset, as in [pipeline](pipeline.md), then `run --arms hqgan_1p0`.
+4. HQGAN detectors at synthetic ratios 0.5, 1 and 2, both models, once every subset of a seed has its GANs: `python tools/prepare_wp_ratios.py --source results/studies/20261121_sutdv4relabel_long --seed 0 --ratios 0.5 1 2`, then `python scripts/whole_patch_study.py run --study results/studies/20261121_sutdv4relabel_long__wp-s0`. Repeat for seeds 1 and 2. The wrapper replaces the planned single `hqgan_1p0` arm with one arm per ratio. The derived study holds only the HQGAN arms, so compare it with the long study's `baseline_stdaug` across the two studies. The GAN pilot (seed0_f10000) finished on 22 November: the samples show recognisable seams, rivet rows and scratch lines, with some repeated layouts, and the diffusion horizon stayed near 1 to 2.6.
 
 Status as of 11 November 2026. Based on an audit of the HQGAN code against Li, Wang and Liu (IEEE TIM 2024, [DOI 10.1109/TIM.2024.3420361](https://doi.org/10.1109/TIM.2024.3420361)) and on the outputs of the first run. Design background is in [HQGAN design](hqgan.md); commands are in [pipeline](pipeline.md).
 

@@ -17,13 +17,31 @@ from .backends import torch_device
 from .screening import scan_bundle, require_screening, item_id
 
 
-def subset_gan_settings(plan,seed):
-    """GAN settings for one subset; smoke plans shrink the model and accept the fixtures' small boxes."""
-    settings=copy.deepcopy(plan['gan_settings']); settings['seed']=seed
+def subset_gan_settings(plan,seed,class_name=None):
+    """GAN settings for one subset and class; smoke plans shrink the model and accept the fixtures' small boxes.
+
+    A class listed in the plan's gan_class_settings (config gan.class_configs) uses its own settings,
+    for example the 4:1 strip generator for missing-rivet; every other class uses gan_settings.
+    """
+    base=plan.get('gan_class_settings',{}).get(class_name,plan['gan_settings'])
+    settings=copy.deepcopy(base); settings['seed']=seed
     if plan['smoke']:
         settings.update(resolution=64,width=1/32,batch_size=2,checkpoint_every=1)
         settings['crop']={**settings['crop'],'min_box_side':8}
     return settings
+
+
+def class_patch_dir(plan,root,class_name):
+    """Training crops for a class: patches/ for the shared crop rule, patches_<class>/ for a class with its own."""
+    return root/('patches_'+class_name if class_name in plan.get('gan_class_settings',{}) else 'patches')
+
+
+def ensure_patches(plan,root,subset,class_name):
+    settings=subset_gan_settings(plan,subset['seed'],class_name)
+    patch_dir=class_patch_dir(plan,root,class_name)
+    if not (patch_dir/'manifest.json').exists():
+        prepare_patches(plan['source_data'],plan['experiment'],patch_dir,subset['stems'],crop=settings['crop'])
+    return patch_dir,settings
 
 
 def train_gans(directory,device='auto',subset=None,limit=None):
@@ -33,16 +51,12 @@ def train_gans(directory,device='auto',subset=None,limit=None):
         if subset and key!=subset: continue
         if limit is not None and done>=limit: break
         done+=1; root=directory/'gan'/key; root.mkdir(parents=True,exist_ok=True)
-        patch_dir=root/'patches'
         print(f'GAN subset {key}: preparing/checking training patches...',flush=True)
-        if not (patch_dir/'manifest.json').exists():
-            prepare_patches(plan['source_data'],plan['experiment'],patch_dir,s['stems'],
-                            crop=subset_gan_settings(plan,s['seed'])['crop'])
         candidates=[]; checkpoints=[]
         for cid,name in enumerate(plan['names']):
             print(f'GAN subset {key}: class {cid+1}/{len(plan["names"])} ({name})',flush=True)
-            settings=subset_gan_settings(plan,s['seed'])
-            dataset=PatchDataset(patch_dir,name,settings['resolution'],plan['experiment'],settings['crop'])
+            patch_dir,settings=ensure_patches(plan,root,s,name)
+            dataset=PatchDataset(patch_dir,name,settings['resolution'],plan['experiment'],settings['crop'],settings.get('aspect',1))
             output=root/name/'training'; ckpt=output/'last.pt'
             completion=output/'completion.json'
             imports=json.loads((root/'imports.json').read_text()) if (root/'imports.json').exists() else {}
@@ -172,13 +186,13 @@ def import_checkpoint(directory,key,checkpoint_path):
     ckpt=torch.load(checkpoint_path,map_location='cpu',weights_only=True)
     if ckpt.get('method')!=METHOD or ckpt['smoke']!=plan['smoke']:
         raise ValueError('Incompatible GAN method or smoke status')
-    settings=subset_gan_settings(plan,s['seed'])
+    name=ckpt['identity']['class_name']
+    settings=subset_gan_settings(plan,s['seed'],name)
     if ckpt['settings']!=settings or ckpt['step']!=plan['config']['gan']['steps']:
         raise ValueError('GAN settings/budget do not match plan; set the pilot budget when creating the plan')
-    root=directory/'gan'/key; root.mkdir(parents=True,exist_ok=True); patches=root/'patches'
-    if not (patches/'manifest.json').exists():
-        prepare_patches(plan['source_data'],plan['experiment'],patches,s['stems'],crop=settings['crop'])
-    dataset=PatchDataset(patches,ckpt['identity']['class_name'],settings['resolution'],plan['experiment'],settings['crop'])
+    root=directory/'gan'/key; root.mkdir(parents=True,exist_ok=True)
+    patches,_=ensure_patches(plan,root,s,name)
+    dataset=PatchDataset(patches,name,settings['resolution'],plan['experiment'],settings['crop'],settings.get('aspect',1))
     if ckpt['identity']!=dataset.identity:
         raise ValueError('GAN was trained on different real data; importing would invalidate the scarcity comparison')
     file=root/'imports.json'; imports=json.loads(file.read_text()) if file.exists() else {}

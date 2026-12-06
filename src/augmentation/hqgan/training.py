@@ -13,15 +13,16 @@ from torch.utils.data import Dataset
 from detection_pipeline import check_dataset, sha256, write_json
 from training_progress import Progress
 from .data import crop_settings, selected_rows
-from .model import Generator, Discriminator, ProjectedDiscriminator, discriminator_loss, generator_loss
+from .model import Generator, Discriminator, ProjectedDiscriminator, discriminator_loss, generator_loss, output_shape
 
 METHOD = 'hqgan_paper_guided_reconstruction_v2'
 
 
 class PatchDataset(Dataset):
-    def __init__(self, directory, class_name, resolution, experiment, crop=None):
+    def __init__(self, directory, class_name, resolution, experiment, crop=None, aspect=1):
         self.directory = Path(directory).resolve()
         self.resolution = resolution
+        self.shape = output_shape(resolution, aspect)  # (height, width)
         self.manifest = json.loads((self.directory/'manifest.json').read_text())
         m = self.manifest
         if m.get('status') != 'complete' or (self.directory/'failure.json').exists():
@@ -73,7 +74,7 @@ class PatchDataset(Dataset):
                 raise ValueError('Patch changed during training')
             with Image.open(path) as image:
                 # Local dataset adaptation: rectangular crops are resized to the model's square input.
-                array = np.array(image.convert('RGB').resize((self.resolution, self.resolution), Image.Resampling.BILINEAR), copy=True)
+                array = np.array(image.convert('RGB').resize(self.shape[::-1], Image.Resampling.BILINEAR), copy=True)
             self.loaded[index] = torch.from_numpy(array).permute(2,0,1).float()/127.5-1
         return self.loaded[index]
 
@@ -139,10 +140,10 @@ def save_samples(generator, output, count, seed, device):
 def save_sheet(generator, path, noise, columns=8):
     """One image of fixed-noise samples: the quickest check of what a checkpoint produces."""
     images = [to_pixels(generator(z[None])[0]) for z in noise]
-    side = images[0].shape[0]; rows = math.ceil(len(images)/columns)
-    sheet = Image.new('RGB', (columns*(side+2), rows*(side+2)), 'white')
+    h, w = images[0].shape[:2]; rows = math.ceil(len(images)/columns)
+    sheet = Image.new('RGB', (columns*(w+2), rows*(h+2)), 'white')
     for i, pixels in enumerate(images):
-        sheet.paste(Image.fromarray(pixels), ((i % columns)*(side+2), (i//columns)*(side+2)))
+        sheet.paste(Image.fromarray(pixels), ((i % columns)*(w+2), (i//columns)*(h+2)))
     path.parent.mkdir(exist_ok=True)
     sheet.save(path)
 
@@ -162,10 +163,18 @@ def train(dataset, settings, output, steps, device, smoke=False, resume=False):
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     architecture = {k:settings[k] for k in ('resolution','latent_dim','width','hsc_alpha','hsc_magnitude')}
+    aspect = settings.get('aspect', 1)
+    if aspect != 1:  # absent for square models, so their manifests and checkpoints are unchanged
+        architecture['aspect'] = aspect
+        if dataset.shape != output_shape(settings['resolution'], aspect):
+            raise ValueError('Patch loader and generator disagree on the image shape')
+        if dataset.identity['crop'].get('strip_aspect') != aspect:
+            raise ValueError('A strip generator needs patches exported with the same strip_aspect')
     manifest = {'method':METHOD, 'smoke':smoke,
                 'settings':settings, 'steps_requested':steps, 'identity':dataset.identity,
                 'torch_version':str(torch.__version__), 'device':str(device),
-                'preprocessing':'RGB, bilinear square resize, [-1,1]',
+                'preprocessing':'RGB, bilinear square resize, [-1,1]' if aspect == 1 else
+                                f'RGB, bilinear resize to {dataset.shape[1]}x{dataset.shape[0]} strips, [-1,1]',
                 'sampling':'averaged generator weights, standing BatchNorm statistics, eval mode',
                 'paper_reproduction':False}
     if resume:
@@ -177,8 +186,10 @@ def train(dataset, settings, output, steps, device, smoke=False, resume=False):
         g = Generator(**architecture).to(device)
         kind = settings.get('discriminator', 'learned')
         if kind == 'projected':
-            d = ProjectedDiscriminator(ahd=settings['ahd'], augment=settings.get('diffaugment', ())).to(device)
+            d = ProjectedDiscriminator(ahd=settings['ahd'], augment=settings.get('diffaugment', ()), aspect=aspect).to(device)
         elif kind == 'learned':
+            if aspect != 1:
+                raise ValueError('Strip generators need the projected discriminator')
             d = Discriminator(width=settings['width'], ahd=settings['ahd']).to(device)
         else:
             raise ValueError(f'Unknown discriminator: {kind}')

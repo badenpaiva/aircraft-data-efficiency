@@ -88,6 +88,26 @@ class HQGANModelTests(unittest.TestCase):
         torch.testing.assert_close(d.backbone[1][0].block[0][1].running_mean, stats)
         self.assertTrue(any(not torch.equal(a, b) for a, b in zip(heads, d.heads.parameters())))
 
+    def test_strip_generator_and_discriminator_keep_the_square_layout(self):
+        g = Generator(64, 16, width=1/32, aspect=4)
+        square = Generator(64, 16, width=1/32)
+        # Same layers and parameter shapes apart from the first kernel's (2, 8) footprint.
+        self.assertEqual(sum(p.numel() for p in g.parameters()), sum(p.numel() for p in square.parameters()))
+        z = torch.randn(3, 16)
+        images = g(z)
+        self.assertEqual(images.shape, (3, 3, 32, 128))
+        self.assertEqual(square(z).shape, (3, 3, 64, 64))
+        d = ProjectedDiscriminator(pretrained=False, augment=('color', 'translation', 'cutout'), aspect=4)
+        logits = d(images)
+        self.assertEqual(logits.shape, (3, 64))
+        logits.mean().backward()
+        self.assertTrue(all(p.grad is not None for p in g.parameters()))
+        y = diff_augment(torch.rand(2, 3, 32, 128)*2-1, ('translation', 'cutout'))
+        self.assertEqual(y.shape, (2, 3, 32, 128))
+        for bad in (2, 3, True):
+            with self.assertRaises(ValueError):
+                Generator(64, 16, width=1/32, aspect=bad)
+
     def test_diff_augment_keeps_shape_and_gradient(self):
         x = (torch.rand(4,3,64,64)*2-1).requires_grad_()
         y = diff_augment(x, ('color','translation','cutout'))

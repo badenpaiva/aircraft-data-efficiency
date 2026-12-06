@@ -105,6 +105,29 @@ class HQGANDataTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'different crop rule'):
                 PatchDataset(root / 'first', name, 64, config, rule)
 
+    def test_strip_segments_cut_long_boxes_into_about_four_to_one(self):
+        from augmentation.hqgan.data import strip_segments
+        self.assertEqual(strip_segments((0, 0, 15, 10), 4), [])  # 1.5:1 is not a strip
+        self.assertEqual(strip_segments((0, 0, 30, 10), 4), [(0, 0, 30, 10)])
+        self.assertEqual(strip_segments((5, 5, 105, 15), 4), [(5, 5, 55, 15), (55, 5, 105, 15)])
+        tall = strip_segments((0, 0, 10, 170), 4)
+        self.assertEqual(len(tall), 4)
+        self.assertEqual([s[1] for s in tall] + [tall[-1][3]], [0, 42, 85, 128, 170])  # contiguous, exact cover
+        self.assertTrue(all(s[0] == 0 and s[2] == 10 for s in tall))
+        for box in [(0, 0, 200, 6), (0, 0, 21, 10), (0, 0, 61, 10)]:
+            for s in strip_segments(box, 4):
+                ratio = (s[2]-s[0])/(s[3]-s[1])
+                self.assertTrue(2 <= ratio <= 6, (box, s))
+
+    def test_strip_crop_rule_is_validated_and_absent_from_square_rules(self):
+        square = {'margin': .125, 'min_box_side': 32, 'canonical_orientation': True}
+        self.assertNotIn('strip_aspect', crop_settings(square))
+        self.assertEqual(crop_settings({**square, 'strip_aspect': 4})['strip_aspect'], 4)
+        with self.assertRaisesRegex(ValueError, 'canonical_orientation'):
+            crop_settings({**square, 'canonical_orientation': False, 'strip_aspect': 4})
+        with self.assertRaisesRegex(ValueError, 'strip_aspect'):
+            crop_settings({**square, 'strip_aspect': 3})
+
     def test_null_subset_cannot_silently_use_full_training_pool(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

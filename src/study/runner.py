@@ -50,9 +50,11 @@ def plan(config_path,output,smoke=False,gan_steps=None):
         config=copy.deepcopy(config)
         config['fractions']=[.05,.1]; config['seeds']=[0]
         config['training'].update(epochs=1,image_size=128,batch_size=2,cpu_threads=2)
+        for arm in config['arms'].values(): arm.get('training',{}).pop('epochs',None)  # step matching is moot at one epoch
         config['evaluation']['bootstrap_samples']=50
         config['gan'].update(steps=2,candidates_per_class=4)
     records,counts,names,split_hash=inventory(experiment['training']['data'],experiment)
+    if set(config['gan'].get('class_configs',{}))-set(names): raise ValueError('gan.class_configs names an unknown class')
     subsets={}
     for seed in config['seeds']:
         for subset in nested_subsets(records,config['fractions'],seed,len(names),config['min_instances_per_class']).values():
@@ -74,6 +76,8 @@ def plan(config_path,output,smoke=False,gan_steps=None):
              'jobs':jobs,'smoke':smoke,'code_identity':code_identity(),'environment':versions(),
              'platform':platform.platform(),'checkpoint_selection':'last epoch; validation is not used for cross-arm tuning',
              'records':records,'gan_settings':yaml.safe_load(resolve(config['gan']['config']).read_text()),
+             # Per-class GAN settings (gan.class_configs: {class: config}), e.g. strips for missing-rivet.
+             'gan_class_settings':{n:yaml.safe_load(resolve(p).read_text()) for n,p in config['gan'].get('class_configs',{}).items()},
              'initial_weight_hashes':{n:sha256(resolve(s['weights'])) if resolve(s['weights']).is_file() else None for n,s in config['models'].items()}}
     payload['plan_identity']=identity(payload)
     write_json(out/'plan.json',payload)

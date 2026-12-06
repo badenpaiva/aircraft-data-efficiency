@@ -45,10 +45,19 @@ def crop_settings(crop=None, min_side=8):
     margin: context added on every side, as a fraction of that side of the box.
     min_box_side: boxes with a shorter side are skipped instead of being enlarged.
     canonical_orientation: turn tall boxes a quarter turn so the long side is horizontal.
+    strip_aspect (optional): export strips for a generator of that width:height ratio. Boxes less
+        elongated than half of it are skipped; longer ones are cut along their long side into
+        segments of about that ratio (see strip_segments). Absent from square crop rules, so their
+        recorded identity is unchanged.
     """
     settings = {'margin': 0.0, 'min_box_side': min_side, 'canonical_orientation': False, **(crop or {})}
-    if set(settings) != {'margin', 'min_box_side', 'canonical_orientation'}:
+    if set(settings) - {'strip_aspect'} != {'margin', 'min_box_side', 'canonical_orientation'}:
         raise ValueError('Unknown crop setting')
+    if 'strip_aspect' in settings:
+        if settings['strip_aspect'] != 4 or isinstance(settings['strip_aspect'], bool):
+            raise ValueError('strip_aspect must be 4')
+        if not settings['canonical_orientation']:
+            raise ValueError('Strips need canonical_orientation, so every strip lies horizontally')
     margin, side = settings['margin'], settings['min_box_side']
     if isinstance(side, bool) or not isinstance(side, int) or side < 1:
         raise ValueError('min_side must be a positive integer')
@@ -59,6 +68,26 @@ def crop_settings(crop=None, min_side=8):
         raise ValueError('canonical_orientation must be true or false')
     settings['margin'] = float(margin)
     return settings
+
+
+def strip_segments(box, strip_aspect):
+    """Pixel sub-boxes of an elongated box, cut across its long side, each about strip_aspect:1.
+
+    Empty when the box is less elongated than strip_aspect/2. The number of segments is the
+    long:short ratio divided by strip_aspect, rounded and at least one, so segments range from
+    about strip_aspect/2 to 1.5 x strip_aspect before the crop's resize. Used both to cut training
+    crops and to lay out pasted runs, so the two always agree.
+    """
+    x1, y1, x2, y2 = box
+    w, h = x2-x1, y2-y1
+    short, long = min(w, h), max(w, h)
+    if short <= 0 or long/short < strip_aspect/2:
+        return []
+    n = max(1, round(long/short/strip_aspect))
+    cuts = [round(i*long/n) for i in range(n+1)]
+    if w >= h:
+        return [(x1+cuts[i], y1, x1+cuts[i+1], y2) for i in range(n)]
+    return [(x1, y1+cuts[i], x2, y1+cuts[i+1]) for i in range(n)]
 
 
 def margin_pixels(length, margin):
@@ -123,13 +152,23 @@ def prepare_patches(data, config, output, stems=None, min_side=8, crop=None):
                     if min(box[2]-box[0], box[3]-box[1]) < crop['min_box_side']:
                         skipped.append({**provenance, 'reason': 'below_min_side'})
                         continue
-                    patch, window, turned = context_patch(rgb, box, crop)
-                    relative = Path('patches') / str(cid) / f'{stem}_{index:04d}.png'
-                    target = output / relative
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    patch.save(target)
-                    records.append({**provenance, 'crop_window_xyxy': window, 'quarter_turn': turned,
-                                    'patch': relative.as_posix(), 'sha256': sha256(target)})
+                    if 'strip_aspect' in crop:
+                        segments = strip_segments(box, crop['strip_aspect'])
+                        if not segments:
+                            skipped.append({**provenance, 'reason': 'not_a_strip'})
+                            continue
+                        parts = [(segment, f'{stem}_{index:04d}_{j:02d}.png', {'segment': [j, len(segments)],
+                                  'segment_box_xyxy': list(segment)}) for j, segment in enumerate(segments)]
+                    else:
+                        parts = [(box, f'{stem}_{index:04d}.png', {})]
+                    for part, filename, extra in parts:
+                        patch, window, turned = context_patch(rgb, part, crop)
+                        relative = Path('patches') / str(cid) / filename
+                        target = output / relative
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        patch.save(target)
+                        records.append({**provenance, **extra, 'crop_window_xyxy': window, 'quarter_turn': turned,
+                                        'patch': relative.as_posix(), 'sha256': sha256(target)})
         class_counts = Counter(r['class_name'] for r in records)
         if any(class_counts[name] == 0 for name in names):
             raise ValueError('Selected training subset lacks usable patches for every core class')

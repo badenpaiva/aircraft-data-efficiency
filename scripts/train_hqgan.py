@@ -36,7 +36,7 @@ def main(argv=None):
         p.error(f'Output already exists: {output}')
     print('Checking training patches and dataset provenance...', flush=True)
     dataset = PatchDataset(resolve(args.patches), args.class_name, settings['resolution'], load_config(args.experiment),
-                           settings['crop'])
+                           settings['crop'], settings.get('aspect', 1))
     device = torch_device(args.device)
     print(f'Training on {device}.', flush=True)
     train(dataset, settings, output, 2 if args.smoke else args.steps, device, args.smoke,args.resume)

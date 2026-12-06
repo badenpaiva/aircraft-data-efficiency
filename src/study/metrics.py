@@ -134,7 +134,6 @@ def evaluate(records,predictions,names,settings,timings=None):
                   confidence_sweep=[{k:v for k,v in fixed_metrics(records,predictions,names,c,settings['matching_iou']).items() if k not in ('per_image','confusion_matrix')}
                                     for c in settings['confidence_sweep']],
                   group_bootstrap=group_bootstrap(fixed['per_image'],names,settings['bootstrap_samples'],settings['bootstrap_seed']))
-    report['crack_recall'] = next((c['recall'] for c in fixed['per_class'] if c['name']=='crack'),None)
     if timings:
         a = np.array(timings)
         report['latency_ms'] = {'mean':float(a.mean()),'median':float(np.median(a)),

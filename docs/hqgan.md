@@ -1,10 +1,10 @@
 # HQGAN design and implementation
 
-The SUTD pipeline uses a paper-guided HQGAN reconstruction to generate defect patches. The current configuration is `config/hqgan_sutd.yaml`: 64px output, latent dimension 128, width multiplier 0.25, batch 8, Adam learning rate 0.0002, non-saturating generator loss and checkpoints every 500 steps. The study budget is 20,000 steps per class/subset, with 400 generated candidates per class. Training crops are the annotated box plus a 12.5% margin, with boxes under 32px skipped and tall boxes turned long side horizontal. Samples come from a moving average of the generator weights.
+The SUTD pipeline uses a paper-guided HQGAN reconstruction to generate defect patches. The study uses `config/hqgan_sutd_projected_b16.yaml` (64px square output, frozen EfficientNet-B0 discriminator backbone with DiffAugment, batch 16) for rust and scratch, and `config/hqgan_sutd_rivet_strips_b16.yaml` (32x128 strips, `aspect: 4`) for missing-rivet. The budget is 62,500 steps per class and subset (1,000 kimg, 10% of the paper's), with 1,000 samples per class. `config/hqgan_sutd.yaml` is the earlier learned-discriminator v2 model, kept for tests and pilots. Training crops are the annotated box plus a 12.5% margin, with boxes under 32px skipped and tall boxes turned long side horizontal. Samples come from a moving average of the generator weights.
 
 This is method `hqgan_paper_guided_reconstruction_v2`. The first study used `v1`; its checkpoints and study folders cannot be loaded by this code and remain as records. The changes from `v1` are the three sections after the mapping table: where the diffusion noise is added, how fakes are generated and sampled, and how crops are cut and pasted.
 
-The generator produces image pixels, not bounding boxes. The automatic pipeline labels the core of each inserted patch, which follows from the crop rule; [image review](review.md) describes human refinement of that policy. [Pipeline](pipeline.md) contains all run and resume commands.
+The generator produces image pixels, not bounding boxes. The automatic pipeline labels the core of each inserted patch, which follows from the crop rule (`src/study/composites.py`). [Pipeline](pipeline.md) contains all run and resume commands.
 
 The architecture below describes the reference reconstruction; the active SUTD model reduces resolution, latent dimension and channel widths. These differences must accompany reported results.
 

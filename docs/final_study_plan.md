@@ -3,6 +3,18 @@
 Written 6 December 2026. Goal: one clean code path, then one final run that trains every GAN and every
 detector cell in a single study folder. No GPU runs until the cleanup is done and a CPU smoke study passes.
 
+**Status (6 December):** steps 0–10 are done on branch `final-study-cleanup`. The open choices below were
+kept as they are, as recommended.
+- **Step 0:** the commit is tagged `full-study-20261202`.
+- **Tests:** `python -m pytest -q` passes.
+- **Smoke study:** see the pipeline doc.
+
+Changes beyond the plan:
+- `gan.candidates_per_class` went from 400 to 1,000, because ratio 2 needs about 1,400 composites at 100% data.
+- The blur check now uses only the calibrated percentile. The old version used the lower of a fixed 15
+  and the percentile.
+- `crack_recall`, a leftover from an older dataset, was removed.
+
 ## Decisions already made
 
 - **Grid:** fractions 25%, 50% and 100%; seeds 0–2; yolo26n and yolo26m.

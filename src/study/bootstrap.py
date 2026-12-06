@@ -1,28 +1,16 @@
-"""Paired image-bootstrap test of AP50 differences between detector runs on the same evaluation images.
+"""Paired image bootstrap of AP50 differences between detector runs scored on the same images.
 
-Each run's saved predictions are matched to ground truth once, COCO style (score order, best
-unmatched box at IoU >= 0.5, 300 detections per image and class, 101 recall points), which
-reproduces pycocotools AP50 (checked against metrics.json at start-up). Images are then resampled
-with replacement, the same draw for both runs, and AP50 is recomputed from the fixed matches.
-
-Several pairs with the same label are pooled: each draw averages their differences, for example
-over seeds. This captures image-sampling noise only. It does not capture run-to-run training noise,
-so a single-seed result that is significant here can still be a training-seed fluke.
-
-Usage:
-  python tools/paired_bootstrap.py --pair LABEL RUN_A RUN_B [--pair ...] [--split val] [--samples 2000]
-RUN_A / RUN_B are run directories (results/studies/<study>/runs/<run>); the difference is B - A.
+Each run's saved predictions are matched to ground truth once, COCO style (score order, best unmatched
+box at IoU >= 0.5, 300 detections per image and class, 101 recall points), which reproduces pycocotools
+AP50 (checked against metrics.json). Images are then resampled with replacement, the same draw for every
+run, and AP50 is recomputed from the fixed matches. Pooled comparisons average the differences of several
+run pairs (for example over seeds) within each draw. This captures image-sampling noise only, not
+run-to-run training noise; the seed-level tests in study.report cover that.
 """
-import argparse
 import json
-from pathlib import Path
-import sys
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'src'))
-sys.path.insert(0, str(ROOT / 'scripts'))
 from detection_pipeline import resolve
 
 REC = np.linspace(0, 1, 101)
@@ -96,6 +84,7 @@ def class_aps(matches, weights):
 
 
 def run_matches(run, records, n_classes, split):
+    """Matches of one run directory's saved predictions, checked against its metrics.json."""
     predictions = json.loads((resolve(run) / split / 'predictions.json').read_text())
     if set(predictions) - {r['export_stem'] for r in records}:
         raise ValueError(f'{run}: predictions for images outside the {split} set')
@@ -108,45 +97,30 @@ def run_matches(run, records, n_classes, split):
     return matches
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--pair', nargs=3, action='append', required=True, metavar=('LABEL', 'RUN_A', 'RUN_B'))
-    parser.add_argument('--split', default='val')
-    parser.add_argument('--samples', type=int, default=2000)
-    parser.add_argument('--seed', type=int, default=1234)
-    parser.add_argument('--json', help='also write results to this file')
-    args = parser.parse_args()
-    # Read plan.json directly: runner.load_plan refuses plans made by other code versions, and
-    # the comparisons are only of saved predictions.
-    payload = json.loads((resolve(args.pair[0][1]).parents[1] / 'plan.json').read_text())
-    records = [r for r in payload['records'] if r['split'] == args.split]
-    names = payload['names']
-    rng = np.random.default_rng(args.seed)
-    counts = rng.multinomial(len(records), np.full(len(records), 1 / len(records)), size=args.samples).astype(float)
-    cache, groups = {}, {}
-    for label, a, b in args.pair:
-        for run in (a, b):
-            if run not in cache:
-                matches = run_matches(run, records, len(names), args.split)
-                cache[run] = (class_aps(matches, np.ones((1, len(records))))[0], class_aps(matches, counts))
-        groups.setdefault(label, []).append((a, b))
-    results = []
-    header = f'{"comparison":44} {"metric":14} {"n":>2} {"diff":>7} {"95% CI":>17} {"p":>6}'
-    print(header); print('-' * len(header))
-    for label, pairs in groups.items():
-        point = np.mean([cache[b][0] - cache[a][0] for a, b in pairs], axis=0)
-        boot = np.mean([cache[b][1] - cache[a][1] for a, b in pairs], axis=0)
-        metrics = [('map50', point.mean(), boot.mean(axis=1))] + [
-            (f'ap50_{n}', point[i], boot[:, i]) for i, n in enumerate(names)]
-        for metric, value, dist in metrics:
+class Bootstrap:
+    """One fixed set of image resamples, shared by every run so that differences are paired."""
+
+    def __init__(self, records, n_classes, split, samples=2000, seed=1234):
+        self.records, self.n_classes, self.split = records, n_classes, split
+        rng = np.random.default_rng(seed)
+        self.weights = rng.multinomial(len(records), np.full(len(records), 1 / len(records)), size=samples).astype(float)
+        self.cache = {}
+
+    def class_aps(self, run):
+        """(point estimate per class, bootstrap draws x classes) for one run directory."""
+        if run not in self.cache:
+            matches = run_matches(run, self.records, self.n_classes, self.split)
+            self.cache[run] = (class_aps(matches, np.ones((1, len(self.records))))[0], class_aps(matches, self.weights))
+        return self.cache[run]
+
+    def compare(self, pairs):
+        """Mean AP50 difference b - a over (a, b) run pairs: point, 95% interval and two-sided p, for mAP50
+        and each class (class index -> values)."""
+        point = np.mean([self.class_aps(b)[0] - self.class_aps(a)[0] for a, b in pairs], axis=0)
+        draws = np.mean([self.class_aps(b)[1] - self.class_aps(a)[1] for a, b in pairs], axis=0)
+        out = {}
+        for key, value, dist in [('map50', float(np.nanmean(point)), np.nanmean(draws, axis=1))] +                 [(i, float(point[i]), draws[:, i]) for i in range(self.n_classes)]:
             lo, hi = np.nanpercentile(dist, [2.5, 97.5])
-            p = min(1.0, 2 * min(np.mean(dist <= 0), np.mean(dist >= 0)))
-            results.append({'comparison': label, 'metric': metric, 'pairs': len(pairs), 'difference': value,
-                            'ci95': [lo, hi], 'p_two_sided': p})
-            print(f'{label:44} {metric:14} {len(pairs):2d} {value:+.4f} [{lo:+.4f}, {hi:+.4f}] {p:6.3f}')
-    if args.json:
-        Path(args.json).write_text(json.dumps(results, indent=2))
-
-
-if __name__ == '__main__':
-    main()
+            out[key] = {'difference': value, 'ci95': [float(lo), float(hi)],
+                        'p_two_sided': float(min(1.0, 2 * min(np.mean(dist <= 0), np.mean(dist >= 0))))}
+        return out

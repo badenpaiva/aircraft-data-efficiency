@@ -1,16 +1,28 @@
-version: 1
+# Final study on relabel v1: does HQGAN-style augmentation help as labelled data shrinks, beyond classical
+# augmentation and beyond pasting the real crops the GANs learned from?
+#
+# Grid: 25%, 50% and 100% nested subsets x seeds 0-2 (9 subsets, 27 GANs) x 8 arms x 2 detectors = 144 cells.
+# - Every GAN is trained on its own subset's crops only. missing-rivet uses the 4:1 strip generator
+#   (32x128); rust and scratch use the square 64 px generator.
+# - hqgan_<r> pastes screened GAN samples; copypaste_<r> pastes the real training crops into the same
+#   placements, so the two differ only in the pasted pixels. Smaller ratios are nested prefixes.
+# - training.step_matched: epochs = 100 / (1 + added images per real image), so every arm takes about the
+#   same number of optimizer steps. Scores come from the last epoch; validation is never used for selection.
+# - The analysis is fixed here, before any run (statistics). The test split is scored once, at the end.
+#
+# Run order: docs/pipeline.md.
+version: 2
 experiment: config/experiment.yaml
 fractions:
-- 1.0
-- 0.5
 - 0.25
+- 0.5
+- 1.0
 seeds:
 - 0
 - 1
 - 2
 min_instances_per_class: 5
-# One light and one heavy detector from the same family, so capacity is the only difference:
-# YOLO26n has 2.6M parameters (6 GFLOPs at 640 px), YOLO26m 21.9M (75 GFLOPs).
+# One light and one heavy detector from the same family: YOLO26n 2.6M parameters, YOLO26m 21.9M.
 models:
   yolo26n:
     backend: ultralytics
@@ -21,38 +33,31 @@ models:
 arms:
   baseline:
     kind: baseline
-  classical_light:
+  classical:
     kind: classical
     copies_per_real: 1
     degrees: 10
     flip_probability: 0.2
     noise_std: 0.01
-  classical_heavy:
-    kind: classical
-    copies_per_real: 3
-    degrees: 20
-    flip_probability: 0.5
-    noise_std: 0.03
-  hqgan_0p5:
+  hqgan:
     kind: hqgan
-    synthetic_ratio: 0.5
-  hqgan_1p0:
-    kind: hqgan
-    synthetic_ratio: 1.0
-  hqgan_2p0:
-    kind: hqgan
-    synthetic_ratio: 2.0
+    ratios: [0.5, 1, 2]
+  copypaste:
+    kind: copypaste
+    ratios: [0.5, 1, 2]
 training:
-  epochs: 30
+  epochs: 100
+  step_matched: true
   image_size: 640
+  # yolo26m peaks at 4.5 GiB at batch 8 on the 8 GiB RTX 2070; shared by both detectors.
   batch_size: 8
   workers: 4
   cpu_threads: 2
-  # Mixed precision on GPUs that pass the library's check; ignored on the CPU.
   amp: true
   learning_rate: 0.001
   optimizer: AdamW
   patience: 0
+  ultralytics_augmentation: standard
 evaluation:
   confidence_floor: 0.001
   operating_confidence: 0.25
@@ -69,22 +74,41 @@ evaluation:
   bootstrap_seed: 1234
   preview_count: 12
 gan:
-  config: config/hqgan_sutd_projected.yaml
-  steps: 20000
-  candidates_per_class: 400
+  config: config/hqgan_sutd_projected_b16.yaml
+  class_configs:
+    missing-rivet: config/hqgan_sutd_rivet_strips_b16.yaml
+  # 62,500 steps x batch 16 = 1,000 kimg, 10% of the paper's 10,000 kimg; about 3.1 h per GAN on an RTX 2070.
+  steps: 62500
+  # Ratio 2 at 100% data pastes about 1,400 composites (rivet runs take several patches each), so each
+  # GAN samples 1,000 candidates to keep reuse of any one sample low.
+  candidates_per_class: 1000
   fidelity: exploratory_reduced_model
 screening:
   min_side: 16
   min_gray_std: 5.0
-  min_laplacian_variance: 15.0
+  blur_percentile: 5
   near_duplicate_hamming: 2
-# Only used when a model above has backend: yolox (none does at present).
-yolox:
-  repository: .ultralytics/vendor/YOLOX
-  commit: 6ddff4824372906469a7fae2dc3206c7aa4bbaee
-  weights_url: https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.pth
 statistics:
+  metric: map50
+  # Differences inside +-0.02 mAP50 count as equivalent (TOST). About 12% of the 0.16 baseline.
+  equivalence_margin: 0.02
   reference_arm: baseline
+  # Confirmatory: pooled over models, fractions and seeds, Holm-corrected within this family.
+  primary:
+  - [hqgan_0p5, baseline]
+  - [hqgan_1p0, baseline]
+  - [hqgan_2p0, baseline]
+  secondary:
+  - [hqgan_0p5, copypaste_0p5]
+  - [hqgan_1p0, copypaste_1p0]
+  - [hqgan_2p0, copypaste_2p0]
+  - [hqgan_0p5, classical]
+  - [hqgan_1p0, classical]
+  - [hqgan_2p0, classical]
+  - [copypaste_0p5, baseline]
+  - [copypaste_1p0, baseline]
+  - [copypaste_2p0, baseline]
+  - [classical, baseline]
   alpha: 0.05
   paired_metrics:
   - map50

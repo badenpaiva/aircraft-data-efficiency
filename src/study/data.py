@@ -95,6 +95,12 @@ def nested_subsets(records, fractions, seed, n_classes, min_instances=5):
     return subsets
 
 
+def subset_records(plan, key):
+    """The real training records of one planned subset."""
+    stems = set(plan['subsets'][key]['stems'])
+    return [r for r in plan['records'] if r['split'] == 'train' and r['export_stem'] in stems]
+
+
 def bounded_sample(records, limit, n_classes):
     chosen = []; covered = set()
     for r in sorted(records,key=lambda r:r['export_stem']):

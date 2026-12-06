@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from detection_pipeline import check_dataset, match_counts, smoke_subset
+from detection_pipeline import check_dataset, match_counts
 import test_prepare_detection
 from prepare_detection import scan, export_reviewed
 
@@ -30,15 +30,10 @@ class DetectionTests(unittest.TestCase):
             label.write_text('0 .1 .1 .1 .1\n')
             with self.assertRaisesRegex(ValueError,'changed'): check_dataset(data,config)
 
-    def test_leakage_detection_and_smoke_split_isolation(self):
+    def test_leakage_detection(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); config,data=self.fixture(root)
             _,_,manifest,runtime=check_dataset(data,config)
-            smoke=smoke_subset(runtime,root,per_split=6)
-            self.assertNotIn('test',smoke)
-            train=set(Path(smoke['train']).read_text().splitlines())
-            val=set(Path(smoke['val']).read_text().splitlines())
-            self.assertFalse(train & val)
             other=next(r for r in manifest if r['split'] != manifest[0]['split'])
             other['group']=manifest[0]['group']
             (data.parent/'split_manifest.json').write_text(json.dumps(manifest))

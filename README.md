@@ -1,30 +1,31 @@
 # Aircraft data efficiency
 
-This project measures aircraft-defect detection performance on **SUTD aircraft_AI1 v4** as the amount of real training data and HQGAN-generated augmentation changes. The classes are `missing-rivet`, `rust`, and `scratch`.
+Does HQGAN-style generative augmentation still help aircraft skin defect detection as labelled data
+shrinks? The data is **SUTD aircraft_AI1 v4** (relabel v1), with three classes: `missing-rivet`, `rust`
+and `scratch`.
 
-The pipeline is: prepare SUTD data, freeze training subsets, train a GAN for each class and subset, generate and screen defect patches, blend patches into training images, train detectors, and evaluate on fixed real validation images.
+For every nested real-data subset (25%, 50%, 100%; seeds 0–2), the pipeline:
+1. trains one GAN per class on that subset's crops only;
+2. screens the samples;
+3. pastes them near real defects on aircraft skin;
+4. trains YOLO26n and YOLO26m detectors.
 
-The completed first run used screening-pass patches, automatic placement, and whole-patch bounding boxes. The pipeline has since changed: the data is re-split by capture unit, the GAN is method `v2`, and pasted patches are labelled by their core. No run has used the new pipeline yet; [next steps](docs/next_steps.md) has the status. Labels remain approximate until generated images are reviewed.
+The detectors are compared with real-only training, classical augmentation and a copy-paste control that
+pastes the real crops into the same places. The analysis, including an equivalence margin, is fixed in the
+config before any run.
 
 | Document | Purpose |
 |---|---|
-| [Pipeline](docs/pipeline.md) | Setup, generation, training, resuming, results and evaluation |
+| [Pipeline](docs/pipeline.md) | Setup, the run order of the final study, what to check, and how to read the report |
+| [Final study plan](docs/final_study_plan.md) | Why the code was cleaned up, the decisions made, and what remains |
+| [Next steps](docs/next_steps.md) | Status and history of the earlier studies |
 | [Dataset preparation](docs/prepare_detection.md) | SUTD source, class mapping, splits and provenance |
+| [Labelling guide](docs/labeling_guide.md) | The convention behind relabel v1 |
 | [HQGAN design](docs/hqgan.md) | Model settings, reconstruction choices and limitations |
-| [Image review](docs/review.md) | Current label policy and the supported review/box-refinement workflow |
-| [Project map](PROJECT_MAP.md) | What each folder contains and what must be retained |
-| [Next steps](docs/next_steps.md) | Audit findings, what has changed since the first run, and what to do next |
+| [Project map](PROJECT_MAP.md) | What each folder contains and what must be kept |
 
-## Planned experiment
+Configuration: `config/detection_study.yaml` (the study), `config/experiment.yaml` (the dataset), and
+`config/hqgan_sutd_projected_b16.yaml` with `config/hqgan_sutd_rivet_strips_b16.yaml` (the GANs).
 
-- Three real-data fractions (25%, 50%, 100%), three seeds, two detectors from one family (YOLO26n as the light model, YOLO26m as the heavy one).
-- Six arms: real-only, two classical augmentation controls, and three synthetic-to-real ratios (0.5, 1, 2). **108 detector runs** and 27 GANs.
-- Each detector runs for 30 epochs.
-- Configuration: `config/experiment.yaml`, `config/detection_study.yaml`, and `config/hqgan_sutd.yaml`.
-- Runs use a CUDA GPU automatically when PyTorch can see one. The [pipeline guide](docs/pipeline.md) covers setup on the training machine and every command.
-
-## Completed first experiment
-
-- Source study: `results/studies/sutd_full_v1`. Detector study: `results/studies/sutd_whole_patch_seed0_v1`.
-- Seed 0, five real-data fractions (5%, 10%, 25%, 50%, 100%), four detectors (YOLOX-S, YOLOv8n, YOLO11n, YOLO26n), and three synthetic-to-real ratios (0.5, 1, 2): 60 detector runs, plus 36 real-only baseline runs (seeds 0 and 1).
-- These folders are records. They used the first split and GAN method `v1`, and the current code cannot resume or re-report them; their reports and metrics are in the folders.
+Earlier studies in `results/studies/` are records of earlier code. Each plan names the code it needs:
+`results/studies/20261202_sutdv4relabel_full` and its `__wp-s*` studies need tag `full-study-20261202`.

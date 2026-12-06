@@ -64,4 +64,4 @@ After review, enable `require_domain_and_completeness_review` in a new dataset c
 
 The study's `gan` command extracts patches from real training boxes within each selected subset. It writes them under `results/studies/<source-study>/gan/<subset>/patches/`. Validation and test images never supply GAN crops or synthetic-image backgrounds.
 
-The full-pool patches under `data/interim/` support standalone diagnostics only. They must not supply reduced-data study cells. See [pipeline](pipeline.md) for study commands and [image review](review.md) for generated-image labels.
+The full-pool patches under `data/interim/` support standalone diagnostics only. They must not supply reduced-data study cells. See [pipeline](pipeline.md) for study commands and generated-image labels.

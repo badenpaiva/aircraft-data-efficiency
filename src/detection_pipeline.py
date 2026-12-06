@@ -1,4 +1,4 @@
-"""Shared configuration, dataset validation and reporting for the baseline."""
+"""Shared paths, hashing, configuration and dataset validation."""
 from pathlib import Path
 import hashlib
 import importlib.metadata
@@ -98,11 +98,6 @@ def check_dataset(data_path, config):
     return data_path, counts, manifest, runtime
 
 
-def device_name(requested):
-    import torch
-    return ('0' if torch.cuda.is_available() else 'cpu') if requested == 'auto' else requested
-
-
 def torch_device(device):
     """A torch device string; 'auto' is the first CUDA GPU when this PyTorch build can use one."""
     import torch
@@ -132,36 +127,6 @@ def versions():
             for name in ('ultralytics','torch','torchvision','numpy','Pillow')}}
 
 
-def training_args(config, data, output, device, epochs=None, batch=None, imgsz=None, seed=None):
-    train = config['training']
-    return dict(data=str(data), project=str(output.parent), name=output.name,
-                exist_ok=True, epochs=epochs or train['epochs'], batch=batch or train['batch_size'],
-                imgsz=imgsz or train['image_size'], device=device, workers=train['workers'],
-                seed=config['seeds'][0] if seed is None else seed,
-                deterministic=config['compute']['deterministic'], patience=train['patience'],
-                optimizer=train['optimizer'], lr0=train['learning_rate'],
-                cache=False, amp=bool(train.get('amp', False)), plots=True, val=True, save=True,
-                close_mosaic=0, **train['augmentation'])
-
-
-def metrics_dict(metrics, names):
-    # These P/R values are library-selected operating points, not fixed-confidence recall.
-    rows = []
-    for i, cid in enumerate(metrics.box.ap_class_index):
-        p, r, ap50, ap = metrics.box.class_result(i)
-        rows.append(dict(class_id=int(cid), name=names[int(cid)], precision=float(p), recall=float(r),
-                         ap50=float(ap50), ap50_95=float(ap)))
-    return {'map50': float(metrics.box.map50), 'map50_95': float(metrics.box.map),
-            'per_class': rows, 'precision_recall_note': 'Ultralytics-selected confidence operating point',
-            'speed_ms_per_image': {k: float(v) for k,v in metrics.speed.items()}}
-
-
-def checkpoint_matches(model, names):
-    actual = [model.names[k] for k in sorted(model.names)]
-    if actual != names:
-        raise ValueError(f'Checkpoint classes {actual} do not match dataset classes {names}')
-
-
 def match_counts(predictions, targets, n_classes, iou_threshold=0.5):
     """Class-aware one-to-one matching; rows are cid,confidence,x1,y1,x2,y2 and cid,x1,y1,x2,y2."""
     totals = [{'tp':0,'fp':0,'fn':0} for _ in range(n_classes)]
@@ -183,26 +148,3 @@ def match_counts(predictions, targets, n_classes, iou_threshold=0.5):
     for index, target in enumerate(targets):
         if index not in used: totals[int(target[0])]['fn'] += 1
     return totals
-
-
-def smoke_subset(runtime, output, per_split=9):
-    """Small deterministic train/val-only sample; never reads the test images."""
-    result = dict(runtime)
-    for split in ('train', 'val'):
-        images = sorted(Path(runtime[split]).glob('*'))
-        selected, covered = [], set()
-        for image in images:
-            label = image.parent.parent / 'labels' / (image.stem + '.txt')
-            classes = {int(line.split()[0]) for line in label.read_text().splitlines() if line.strip()}
-            if classes - covered:
-                selected.append(image); covered |= classes
-        for image in images:
-            if len(selected) >= per_split:
-                break
-            if image not in selected:
-                selected.append(image)
-        file = output / f'smoke_{split}.txt'
-        file.write_text(''.join(str(p) + '\n' for p in selected), encoding='utf-8')
-        result[split] = str(file)
-    result.pop('test', None)
-    return result

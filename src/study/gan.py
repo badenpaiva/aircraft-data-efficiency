@@ -1,200 +1,161 @@
-"""Subset-bound GAN training, review queues and reviewed blending."""
-import json
+"""Per-subset, per-class GAN training, sampling, screening and quality measurement.
+
+For every training subset and class, in <study>/gan/<subset>/:
+  patches/ or patches_<class>/   real training crops (a class with its own crop rule gets its own export)
+  <class>/training/              GAN checkpoints, loss log and sample sheets (resumable)
+  <class>/candidates/            candidates_per_class samples from the averaged generator
+  <class>/screening.json         automatic screening; kept samples are the HQGAN arm's candidates
+  <class>/quality.json           FID, KID and the memorisation check (study.quality)
+Each GAN sees only crops from its own subset, so a 25% detector never receives information learned
+from the other 75%.
+"""
 import copy
-import math
-from pathlib import Path
+import json
 
 import torch
-import yaml
-from PIL import Image,ImageDraw
 
-from detection_pipeline import rel,resolve,sha256,write_json
+from detection_pipeline import rel, resolve, sha256, write_json
 from augmentation.hqgan.data import prepare_patches
-from augmentation.hqgan.training import METHOD,PatchDataset,train,save_samples,sampling_generator
-from .runner import load_plan,subset_records
-from .augmentation import validate_candidates,propose_placements,blend
+from augmentation.hqgan.model import output_shape
+from augmentation.hqgan.training import PatchDataset, train, save_samples, sampling_generator
 from .backends import torch_device
-from .screening import scan_bundle, require_screening, item_id
+from .screening import blur_threshold, screen, settings_for
 
 
-def subset_gan_settings(plan,seed,class_name=None):
-    """GAN settings for one subset and class; smoke plans shrink the model and accept the fixtures' small boxes.
+def subset_gan_settings(plan, seed, class_name=None):
+    """GAN settings for one subset and class; smoke plans shrink the model and accept small boxes.
 
-    A class listed in the plan's gan_class_settings (config gan.class_configs) uses its own settings,
-    for example the 4:1 strip generator for missing-rivet; every other class uses gan_settings.
+    A class listed in gan_class_settings (config gan.class_configs) uses its own settings, for example
+    the 4:1 strip generator for missing-rivet; every other class uses gan_settings.
     """
-    base=plan.get('gan_class_settings',{}).get(class_name,plan['gan_settings'])
-    settings=copy.deepcopy(base); settings['seed']=seed
+    base = plan.get('gan_class_settings', {}).get(class_name, plan['gan_settings'])
+    settings = copy.deepcopy(base); settings['seed'] = seed
     if plan['smoke']:
-        settings.update(resolution=64,width=1/32,batch_size=2,checkpoint_every=1)
-        settings['crop']={**settings['crop'],'min_box_side':8}
+        settings.update(resolution=64, width=1/32, batch_size=2, checkpoint_every=1)
+        settings['crop'] = {**settings['crop'], 'min_box_side': min(8, settings['crop'].get('min_box_side', 8))}
     return settings
 
 
-def class_patch_dir(plan,root,class_name):
-    """Training crops for a class: patches/ for the shared crop rule, patches_<class>/ for a class with its own."""
-    return root/('patches_'+class_name if class_name in plan.get('gan_class_settings',{}) else 'patches')
+def class_patch_dir(plan, root, class_name):
+    """Training crops for a class: patches/ for the shared crop rule, patches_<class>/ for its own."""
+    return root / ('patches_' + class_name if class_name in plan.get('gan_class_settings', {}) else 'patches')
 
 
-def ensure_patches(plan,root,subset,class_name):
-    settings=subset_gan_settings(plan,subset['seed'],class_name)
-    patch_dir=class_patch_dir(plan,root,class_name)
-    if not (patch_dir/'manifest.json').exists():
-        prepare_patches(plan['source_data'],plan['experiment'],patch_dir,subset['stems'],crop=settings['crop'])
-    return patch_dir,settings
+def ensure_patches(plan, root, subset, class_name):
+    settings = subset_gan_settings(plan, subset['seed'], class_name)
+    patch_dir = class_patch_dir(plan, root, class_name)
+    if not (patch_dir / 'manifest.json').exists():
+        if patch_dir.exists():  # an interrupted export: keep it for inspection, export again
+            attempt = 1
+            while patch_dir.with_name(f'{patch_dir.name}_incomplete_{attempt}').exists():
+                attempt += 1
+            patch_dir.rename(patch_dir.with_name(f'{patch_dir.name}_incomplete_{attempt}'))
+        prepare_patches(plan['source_data'], plan['experiment'], patch_dir, subset['stems'], crop=settings['crop'])
+    return patch_dir, settings
 
 
-def train_gans(directory,device='auto',subset=None,limit=None):
-    directory=resolve(directory); plan=load_plan(directory); done=0
-    device=torch_device(device)
-    for key,s in plan['subsets'].items():
-        if subset and key!=subset: continue
-        if limit is not None and done>=limit: break
-        done+=1; root=directory/'gan'/key; root.mkdir(parents=True,exist_ok=True)
-        print(f'GAN subset {key}: preparing/checking training patches...',flush=True)
-        candidates=[]; checkpoints=[]
-        for cid,name in enumerate(plan['names']):
-            print(f'GAN subset {key}: class {cid+1}/{len(plan["names"])} ({name})',flush=True)
-            patch_dir,settings=ensure_patches(plan,root,s,name)
-            dataset=PatchDataset(patch_dir,name,settings['resolution'],plan['experiment'],settings['crop'],settings.get('aspect',1))
-            output=root/name/'training'; ckpt=output/'last.pt'
-            completion=output/'completion.json'
-            imports=json.loads((root/'imports.json').read_text()) if (root/'imports.json').exists() else {}
-            if name in imports:
-                ckpt=resolve(imports[name]['checkpoint'])
-                if sha256(ckpt)!=imports[name]['sha256']: raise ValueError('Imported checkpoint changed')
-            elif not completion.exists() or json.loads(completion.read_text())['status']!='complete':
-                train(dataset,settings,output,plan['config']['gan']['steps'],device,plan['smoke'],resume=ckpt.exists())
-            checkpoint=torch.load(ckpt,map_location='cpu',weights_only=True)
-            if checkpoint['identity']!=dataset.identity or checkpoint['settings']!=settings:
-                raise ValueError('Cached GAN differs from study subset/settings')
-            sample_dir=root/name/'candidates'
-            if not (sample_dir/'samples.json').exists():
-                sample_dir.mkdir(parents=True,exist_ok=True)
-                g=sampling_generator(checkpoint,device)
-                images=save_samples(g,sample_dir,plan['config']['gan']['candidates_per_class'],s['seed']+1000,device)
-                write_json(sample_dir/'samples.json',images)
-            for i,row in enumerate(json.loads((sample_dir/'samples.json').read_text())):
-                if sha256(sample_dir/row['image'])!=row['sha256']: raise ValueError('Generated candidate changed')
-                candidates.append({'id':f'{name}_{i:05d}','path':rel(sample_dir/row['image']),
-                    'sha256':row['sha256'],'class_id':cid,'class_name':name,'checkpoint':rel(ckpt),
-                    'checkpoint_sha256':sha256(ckpt),'gan_identity':dataset.identity,
-                    'approved':False,'reviewer':'','defect_present':False,'class_correct':False,'defect_box_xyxy':None})
-            checkpoints.append({'class_name':name,'checkpoint_sha256':sha256(ckpt)})
-        review=root/'candidates_review.json'
-        if not review.exists():
-            write_json(review,{'study_subset_identity':s['identity'],'smoke':plan['smoke'],
-                               'candidates':candidates,'checkpoints':checkpoints})
-            scan_bundle(review, 'candidates', plan['config']['screening'], plan['names'])
-        elif 'screening_summary' not in json.loads(review.read_text()):
-            scan_bundle(review, 'candidates', plan['config']['screening'], plan['names'])
-        print(f'GAN candidates ready for semantic review: {review}',flush=True)
+def real_crop_rows(patch_dir, class_name):
+    return [r for r in json.loads((patch_dir / 'patches.json').read_text()) if r['class_name'] == class_name]
 
 
-def proposals(directory,key):
-    directory=resolve(directory); plan=load_plan(directory); s=plan['subsets'][key]
-    root=directory/'gan'/key; review=root/'candidates_review.json'
-    samples=json.loads(review.read_text()); approved=validate_candidates(samples,s['identity'],plan['smoke'])
-    count=math.ceil(s['images']*max(a['synthetic_ratio'] for a in plan['config']['arms'].values() if a['kind']=='hqgan'))
-    path=root/'placements_review.json'
-    if path.exists(): raise ValueError('Placement review already exists; preserve existing decisions')
-    records=subset_records(plan,key); placements=propose_placements(records,approved,count,s['seed'])
-    write_json(path,{'study_subset_identity':s['identity'],'placements':placements})
-    previews=root/'placement_previews'; previews.mkdir(exist_ok=True)
-    index={r['export_stem']:r for r in records}
-    for i,p in enumerate(placements):
-        row=index[p['background_stem']]
-        with Image.open(resolve(row['image_path'])) as source: image=source.convert('RGB')
-        draw=ImageDraw.Draw(image); x,y,w,h=p['rectangle_xywh']
-        draw.rectangle([x,y,x+w,y+h],outline='red',width=3)
-        draw.text((x,y),p['id']+' '+p['candidate_id'],fill='red')
-        image.thumbnail((800,800)); image.save(previews/(p['id']+'.jpg'))
-    return path
+def train_gans(directory, plan, device='auto', subset=None, limit=None):
+    directory = resolve(directory); device = torch_device(device); done = 0
+    screening = settings_for(plan['config']['screening'])
+    for key, s in plan['subsets'].items():
+        if subset and key != subset:
+            continue
+        if limit is not None and done >= limit:
+            break
+        done += 1
+        root = directory / 'gan' / key; root.mkdir(parents=True, exist_ok=True)
+        for cid, name in enumerate(plan['names']):
+            print(f'GAN {key} class {cid + 1}/{len(plan["names"])} ({name}): checking training crops...', flush=True)
+            patch_dir, settings = ensure_patches(plan, root, s, name)
+            dataset = PatchDataset(patch_dir, name, settings['resolution'], plan['experiment'], settings['crop'],
+                                   settings.get('aspect', 1))
+            output = root / name / 'training'; ckpt = output / 'last.pt'; completion = output / 'completion.json'
+            if not completion.exists() or json.loads(completion.read_text())['status'] != 'complete':
+                train(dataset, settings, output, plan['config']['gan']['steps'], device, plan['smoke'], resume=ckpt.exists())
+            checkpoint = torch.load(ckpt, map_location='cpu', weights_only=True)
+            if checkpoint['identity'] != dataset.identity or checkpoint['settings'] != settings:
+                raise ValueError(f'{key} {name}: saved GAN differs from this subset or its settings')
+            checkpoint_sha = sha256(ckpt)
+            candidates = root / name / 'candidates'
+            if not (candidates / 'samples.json').exists():
+                candidates.mkdir(parents=True, exist_ok=True)
+                generator = sampling_generator(checkpoint, device)
+                samples = save_samples(generator, candidates, plan['config']['gan']['candidates_per_class'], s['seed'] + 1000, device)
+                write_json(candidates / 'samples.json', {'checkpoint_sha256': checkpoint_sha, 'samples': samples})
+            samples = json.loads((candidates / 'samples.json').read_text())
+            if samples['checkpoint_sha256'] != checkpoint_sha:
+                raise ValueError(f'{key} {name}: samples come from another checkpoint')
+            real = [patch_dir / r['patch'] for r in real_crop_rows(patch_dir, name)]
+            screened = root / name / 'screening.json'
+            if not screened.exists():
+                height, width = output_shape(settings['resolution'], settings.get('aspect', 1))
+                blur = blur_threshold(real, (width, height), screening['blur_percentile'])
+                rows = screen(samples['samples'], candidates, blur, screening)
+                fallback = plan['smoke'] and not any(r['keep'] for r in rows)
+                if fallback:  # a two-step smoke GAN makes noise; keep the plumbing testable
+                    rows = [{**r, 'keep': True} for r in rows]
+                write_json(screened, {'samples_sha256': sha256(candidates / 'samples.json'), 'settings': screening,
+                                      'blur_threshold': blur, 'smoke_keep_all': fallback,
+                                      'kept': sum(r['keep'] for r in rows), 'rows': rows})
+            quality = root / name / 'quality.json'
+            if not quality.exists():
+                fakes = [candidates / r['image'] for r in samples['samples']]
+                if len(real) < 4 or len(fakes) < 4:
+                    result = {'skipped': f'needs at least four real crops and samples; have {len(real)} and {len(fakes)}'}
+                else:
+                    from .quality import measure
+                    result = measure(fakes, real, device, s['seed'])
+                write_json(quality, {'checkpoint_sha256': checkpoint_sha, **result})
+            kept = json.loads(screened.read_text())['kept']; q = json.loads(quality.read_text())
+            summary = (f"FID {q['fid']:.1f} (same-size real-vs-real {q['fid_floor']:.1f}, GAN {q['fid_gan_half']:.1f}), "
+                       f"KIDx1000 {q['kid_x1000']:.1f}, near copies {q['memorisation']['near_copy_fraction']:.1%}"
+                       if 'fid' in q else q['skipped'])
+            print(f'GAN {key} {name}: kept {kept}/{len(samples["samples"])} samples; {summary}', flush=True)
 
 
-def composites(directory,key):
-    directory=resolve(directory); plan=load_plan(directory); s=plan['subsets'][key]
-    root=directory/'gan'/key
-    result = blend(subset_records(plan,key),root/'candidates_review.json',root/'placements_review.json',
-                   s['identity'],root/'composites',plan['smoke'])
-    scan_bundle(root/'composites/review.json', 'composites', plan['config']['screening'], plan['names'])
-    return result
+def candidate_pool(directory, plan, key):
+    """Screened-in GAN samples of every class for one subset: {id: row}."""
+    root = resolve(directory) / 'gan' / key
+    pool = {}
+    for cid, name in enumerate(plan['names']):
+        candidates = root / name / 'candidates'; screened = root / name / 'screening.json'
+        if not screened.exists():
+            raise FileNotFoundError(f'{rel(screened)} is missing; run detection_study.py gan first')
+        bundle = json.loads(screened.read_text())
+        if bundle['samples_sha256'] != sha256(candidates / 'samples.json'):
+            raise ValueError(f'{rel(screened)} belongs to other samples')
+        for i, row in enumerate(bundle['rows']):
+            if not row['keep']:
+                continue
+            path = candidates / row['image']
+            if sha256(path) != row['sha256']:
+                raise ValueError(f'Generated sample changed: {rel(path)}')
+            pool[f'{name}_{i:05d}'] = {'id': f'{name}_{i:05d}', 'path': rel(path), 'sha256': row['sha256'],
+                                       'class_id': cid, 'class_name': name}
+        if not any(r['class_id'] == cid for r in pool.values()):
+            raise ValueError(f'{key} {name}: no generated sample passed screening')
+    return pool
 
 
-def review_file(directory, key, stage):
-    root = directory/'gan'/key
-    return root / {'candidates':'candidates_review.json', 'placements':'placements_review.json',
-                   'composites':'composites/review.json'}[stage]
-
-
-def screen(directory, key, stage):
-    directory=resolve(directory); plan=load_plan(directory)
-    if key not in plan['subsets']: raise ValueError('Unknown subset')
-    path=review_file(directory,key,stage)
-    bundle=json.loads(path.read_text())
-    if bundle['study_subset_identity'] != plan['subsets'][key]['identity']:
-        raise ValueError('Review queue belongs to another subset')
-    return scan_bundle(path,stage,plan['config']['screening'],plan['names'])
-
-
-def review_item(directory, key, stage, identifier, decision, reviewer, note='', box=None,
-                defect_present=False, class_correct=False, placement_valid=False,
-                realistic=False, labels_complete=False):
-    """Record a named human's explicit decision; never infer semantic approval."""
-    directory=resolve(directory); plan=load_plan(directory); subset=plan['subsets'][key]
-    path=review_file(directory,key,stage); bundle=json.loads(path.read_text())
-    if bundle['study_subset_identity'] != subset['identity']: raise ValueError('Review subset mismatch')
-    matches=[r for r in bundle[stage] if (r['id'] if stage=='placements' else item_id(r,stage))==identifier]
-    if len(matches)!=1: raise ValueError('Review ID must identify exactly one item')
-    if not reviewer.strip(): raise ValueError('A human reviewer name is required')
-    if decision not in {'approve','reject'}: raise ValueError('Unknown decision')
-    apply_review_decision(matches[0],stage,subset['identity'],plan['smoke'],decision,reviewer,note,
-                          box,defect_present,class_correct,placement_valid,realistic,labels_complete)
-    temporary=path.with_suffix('.json.tmp'); write_json(temporary,bundle); temporary.replace(path)
-    return path
-
-
-def apply_review_decision(row,stage,subset_identity,smoke,decision,reviewer,note='',box=None,
-                          defect_present=False,class_correct=False,placement_valid=False,
-                          realistic=False,labels_complete=False):
-    """Shared validation for CLI and atomic CVAT batch imports."""
-    if not reviewer.strip(): raise ValueError('A human reviewer name is required')
-    if decision not in {'approve','reject'}: raise ValueError('Unknown decision')
-    row.update(approved=False,reviewer=reviewer.strip(),review_notes=note)
-    if decision=='approve':
-        if stage!='placements':
-            row['screening_override_reason']=note
-            require_screening(row,stage,subset_identity)
-        if stage=='candidates':
-            if not defect_present or not class_correct: raise ValueError('Confirm defect presence and class')
-            row.update(defect_present=True,class_correct=True,defect_box_xyxy=box,approved=True)
-            validate_candidates({'study_subset_identity':subset_identity,'smoke':smoke,'candidates':[row]},subset_identity,smoke)
-        elif stage=='placements':
-            if not placement_valid: raise ValueError('Confirm suitable aircraft-surface placement')
-            row.update(placement_valid=True,approved=True)
-        else:
-            if not realistic or not labels_complete: raise ValueError('Confirm realism and complete labels')
-            r=row['record']
-            if sha256(r['image_path'])!=r['image_sha256'] or sha256(r['label_path'])!=r['export_label_sha256']:
-                raise ValueError('Composite changed; screen and review again')
-            row.update(realistic=True,labels_complete=True,approved=True)
-
-
-def import_checkpoint(directory,key,checkpoint_path):
-    directory=resolve(directory); plan=load_plan(directory); s=plan['subsets'][key]
-    checkpoint_path=resolve(checkpoint_path)
-    ckpt=torch.load(checkpoint_path,map_location='cpu',weights_only=True)
-    if ckpt.get('method')!=METHOD or ckpt['smoke']!=plan['smoke']:
-        raise ValueError('Incompatible GAN method or smoke status')
-    name=ckpt['identity']['class_name']
-    settings=subset_gan_settings(plan,s['seed'],name)
-    if ckpt['settings']!=settings or ckpt['step']!=plan['config']['gan']['steps']:
-        raise ValueError('GAN settings/budget do not match plan; set the pilot budget when creating the plan')
-    root=directory/'gan'/key; root.mkdir(parents=True,exist_ok=True)
-    patches,_=ensure_patches(plan,root,s,name)
-    dataset=PatchDataset(patches,name,settings['resolution'],plan['experiment'],settings['crop'],settings.get('aspect',1))
-    if ckpt['identity']!=dataset.identity:
-        raise ValueError('GAN was trained on different real data; importing would invalidate the scarcity comparison')
-    file=root/'imports.json'; imports=json.loads(file.read_text()) if file.exists() else {}
-    imports[dataset.identity['class_name']]={'checkpoint':rel(checkpoint_path),'sha256':sha256(checkpoint_path)}
-    write_json(file,imports); return file
+def real_crop_pool(directory, plan, key):
+    """The real training crops of every class for one subset (the copy-paste control): {id: row}."""
+    root = resolve(directory) / 'gan' / key
+    s = plan['subsets'][key]; pool = {}
+    for cid, name in enumerate(plan['names']):
+        patch_dir, _ = ensure_patches(plan, root, s, name)
+        manifest = json.loads((patch_dir / 'manifest.json').read_text())
+        if sorted(m['export_stem'] for m in manifest['training_sources']) != sorted(s['stems']):
+            raise ValueError(f'{name}: real crops come from another subset')
+        for record in real_crop_rows(patch_dir, name):
+            path = patch_dir / record['patch']
+            if sha256(path) != record['sha256']:
+                raise ValueError(f'Real crop changed: {rel(path)}')
+            rid = f'real_{name}_{len(pool):06d}'
+            pool[rid] = {'id': rid, 'path': rel(path), 'sha256': record['sha256'], 'class_id': cid, 'class_name': name}
+        if not any(r['class_id'] == cid for r in pool.values()):
+            raise ValueError(f'{key} {name}: no real crop to paste')
+    return pool

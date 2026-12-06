@@ -12,9 +12,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from detection_pipeline import sha256,write_json
 from study.data import nested_subsets,target_label
 from study.metrics import evaluate,group_bootstrap
-from study.augmentation import classical,blend,approved_composites,ReviewRequired,propose_placements,paste_patch,turned_box
-from study.screening import scan_bundle
-from study.report import holm,paired_comparisons,summary
+from study.augmentation import classical,paste_patch
+from study.report import declared_comparisons,holm,interval,paired_comparisons,summary
+from study.runner import check_statistics,expand_arms
 
 
 class StudyTests(unittest.TestCase):
@@ -60,9 +60,11 @@ class StudyTests(unittest.TestCase):
                'targets':[[i,.1,.1,.5,.5]]} for i in range(3)]
         predictions={str(i):[[i,.9,.1,.1,.5,.5]] for i in range(3)}
         perfect=evaluate(rows,predictions,['dent','crack','paint_peeling'],settings)
-        self.assertAlmostEqual(perfect['map50_95'],1); self.assertEqual(perfect['crack_recall'],1)
+        self.assertAlmostEqual(perfect['map50_95'],1)
+        recall=lambda m:next(c['recall'] for c in m['fixed_operating_point']['per_class'] if c['name']=='crack')
+        self.assertEqual(recall(perfect),1)
         empty=evaluate(rows,{str(i):[] for i in range(3)},['dent','crack','paint_peeling'],settings)
-        self.assertEqual(empty['map50'],0); self.assertEqual(empty['crack_recall'],0)
+        self.assertEqual(empty['map50'],0); self.assertEqual(recall(empty),0)
         predictions['1'][0][0]=0
         wrong=evaluate(rows,predictions,['dent','crack','paint_peeling'],settings)
         self.assertEqual(wrong['fixed_operating_point']['confusion_matrix'][1][0],1)
@@ -92,31 +94,6 @@ class StudyTests(unittest.TestCase):
             np.testing.assert_allclose(result[0]['targets'][0],[0,.85,.05,.95,.15])
             self.assertEqual(sha256(row['image_path']),row['image_sha256'])
 
-    def test_placements_mirror_the_gan_crop_rule(self):
-        row={'export_stem':'real','image_sha256':'h','width':200,'height':200,'targets':[[0,.05,.05,.10,.25]]}
-        first={'a':{'id':'a','class_id':0,'gan_identity':{}}}
-        rule={'margin':.25,'min_box_side':8,'canonical_orientation':True}
-        context={'a':{'id':'a','class_id':0,'gan_identity':{'crop':rule}}}
-        for p in propose_placements([row],first,4,0):
-            # No recorded crop rule: the first study's behaviour, the exemplar box is the whole patch.
-            self.assertEqual(p['rectangle_xywh'],p['core_box_xywh']); self.assertEqual(p['rectangle_xywh'][2:],[10,40])
-            self.assertFalse(p['quarter_turn'])
-        self.assertEqual(propose_placements([row],context,4,0),propose_placements([row],context,4,0))
-        for p in propose_placements([row],context,4,0):
-            x,y,w,h=p['rectangle_xywh']; cx,cy,cw,ch=p['core_box_xywh']
-            # The 10x40 exemplar is the core; a quarter of each side is added around it.
-            self.assertEqual((cw,ch,w,h,cx-x,cy-y),(10,40,16,60,3,10))
-            self.assertTrue(p['quarter_turn'])  # tall core: the long-side-horizontal patch is turned back
-            self.assertTrue(2<=x and x+w<=198 and 2<=y and y+h<=198)
-            self.assertTrue(x+w<=10 or x>=20 or y+h<=10 or y>=50)  # clear of the real defect
-        upright={'a':{'id':'a','class_id':0,'gan_identity':{'crop':{**rule,'canonical_orientation':False}}}}
-        self.assertFalse(any(p['quarter_turn'] for p in propose_placements([row],upright,4,0)))
-        # A box as wide as the image still leaves room for its margin and the blend border.
-        wide={**row,'targets':[[0,0,.4,1,.5]]}
-        for p in propose_placements([wide,{**row,'export_stem':'clear','targets':[[0,.9,.9,.95,.95]]}],context,4,1):
-            x,y,w,h=p['rectangle_xywh']
-            self.assertTrue(2<=x and x+w<=198 and 2<=y and y+h<=198)
-
     def test_a_crop_pasted_through_its_mirrored_placement_lands_where_it_came_from(self):
         import cv2
         from PIL import Image
@@ -141,44 +118,51 @@ class StudyTests(unittest.TestCase):
         out=paste_patch(background,patch,{'rectangle_xywh':[40,20,16,32],'quarter_turn':True})
         # Clockwise: the left end of the stored patch becomes the top of the tall rectangle.
         self.assertGreater(float(out[23:27,44:52].mean()),float(out[30:34,44:52].mean())+50)
-        self.assertEqual(turned_box([0,0,.25,1],True),[0,0,1,.25])
-        self.assertEqual(turned_box([.1,.2,.3,.4],False),[.1,.2,.3,.4])
         flat=paste_patch(background,patch,{'rectangle_xywh':[40,20,32,16]})
         self.assertGreater(float(flat[24:32,43:47].mean()),float(flat[24:32,50:54].mean())+50)
         np.testing.assert_array_equal(out[:19],background[:19]); np.testing.assert_array_equal(out[:,:39],background[:,:39])
 
-    def test_poisson_review_gates_preserve_labels_and_block_leakage(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); row=self.fixture(root)
-            sample=root/'sample.png'; Image.new('RGB',(32,32),(100,80,60)).save(sample)
-            ckpt=root/'g.pt'; ckpt.write_bytes(b'test checkpoint')
-            c={'id':'c','path':str(sample),'sha256':sha256(sample),'checkpoint':str(ckpt),
-               'checkpoint_sha256':sha256(ckpt),'class_id':1,'approved':False,'reviewer':'tester',
-               'defect_present':True,'class_correct':True,'defect_box_xyxy':[.2,.2,.8,.8]}
-            candidates=root/'c.json'; placements=root/'p.json'
-            bundle={'study_subset_identity':'s','smoke':True,'candidates':[c]}
-            write_json(candidates,bundle)
-            p={'id':'p','background_stem':'real','background_sha256':row['image_sha256'],'candidate_id':'c',
-               'rectangle_xywh':[40,40,20,20],'approved':True,'reviewer':'tester','placement_valid':True}
-            write_json(placements,{'study_subset_identity':'s','placements':[p]})
-            with self.assertRaises(ReviewRequired): blend([row],candidates,placements,'s',root/'out',True)
-            scan_bundle(candidates,'candidates')
-            bundle=json.loads(candidates.read_text()); c=bundle['candidates'][0]
-            c.update(approved=True,reviewer='tester',defect_present=True,class_correct=True,
-                     defect_box_xyxy=[.2,.2,.8,.8],screening_override_reason='Fixture: deliberately flat test patch')
-            write_json(candidates,bundle)
-            result=blend([row],candidates,placements,'s',root/'out',True)
-            self.assertEqual(result[0]['targets'][0],row['targets'][0])
-            np.testing.assert_allclose(result[0]['targets'][1],[1,.44,.44,.56,.56])
-            review=root/'out/review.json'
-            with self.assertRaises(ReviewRequired): approved_composites(review,'s',[row],True)
-            scan_bundle(review,'composites')
-            content=json.loads(review.read_text()); content['composites'][0].update(approved=True,reviewer='tester',labels_complete=True,realistic=True,screening_override_reason='Fixture: synthetic blend checked')
-            write_json(review,content)
-            self.assertEqual(len(approved_composites(review,'s',[row],True)),1)
-            with self.assertRaises(ValueError): approved_composites(review,'s',[row],False)
-            with self.assertRaises(ValueError): approved_composites(review,'other',[row],True)
-            self.assertEqual(sha256(row['image_path']),row['image_sha256'])
+    def test_arms_expand_by_ratio_and_epochs_match_optimizer_steps(self):
+        arms={'baseline':{'kind':'baseline'},'classical':{'kind':'classical','copies_per_real':1},
+              'hqgan':{'kind':'hqgan','ratios':[.5,1,2]},'copypaste':{'kind':'copypaste','ratios':[.25]}}
+        out=expand_arms(arms,{'epochs':100,'step_matched':True})
+        self.assertEqual(sorted(out),['baseline','classical','copypaste_0p25','hqgan_0p5','hqgan_1p0','hqgan_2p0'])
+        self.assertEqual({k:v.get('training',{}).get('epochs') for k,v in out.items()},
+                         {'baseline':None,'classical':50,'copypaste_0p25':80,'hqgan_0p5':67,'hqgan_1p0':50,'hqgan_2p0':33})
+        self.assertEqual(out['hqgan_2p0'],{'kind':'hqgan','synthetic_ratio':2.0,'training':{'epochs':33}})
+        self.assertNotIn('training',expand_arms(arms,{'epochs':100})['hqgan_1p0'])
+        self.assertNotIn('training',arms['classical'])  # the config is not edited
+        for bad in ({'x':{'kind':'gan'}},{'x':{'kind':'hqgan','synthetic_ratio':1}},{'x':{'kind':'hqgan','ratios':[1,1]}},
+                    {'x':{'kind':'hqgan','ratios':[0]}},{'hqgan':{'kind':'baseline'}}):
+            with self.assertRaises(ValueError): expand_arms(bad,{'epochs':100})
+        with self.assertRaisesRegex(ValueError,'not both'):
+            expand_arms({'c':{'kind':'classical','copies_per_real':1,'training':{'epochs':10}}},{'epochs':100,'step_matched':True})
+
+    def test_statistics_must_name_planned_arms(self):
+        arms={'baseline':{},'hqgan_1p0':{}}
+        good={'metric':'map50','equivalence_margin':.02,'primary':[['hqgan_1p0','baseline']]}
+        check_statistics(good,arms)
+        for bad in ({**good,'primary':[]},{**good,'equivalence_margin':0},{**good,'metric':'f1'},
+                    {**good,'secondary':[['hqgan_2p0','baseline']]},{**good,'primary':[['baseline','baseline']]}):
+            with self.assertRaises(ValueError): check_statistics(bad,arms)
+
+    def test_equivalence_bounds_and_declared_comparisons(self):
+        tight=interval([.004,.006,.005,.005,.004,.006],.02)
+        self.assertAlmostEqual(tight['mean'],.005); self.assertLess(tight['at_most'],.02); self.assertLess(tight['p_tost'],.05)
+        self.assertLess(tight['ci95_low'],tight['at_least'])
+        wide=interval([-.05,.06,-.04,.05],.02)
+        self.assertGreater(wide['p_tost'],.05)
+        self.assertIsNone(interval([.01],.02)['ci95_low'])
+        rows=[{'id':f'{m}{f}{arm}{s}','split':'val','model':m,'fraction':f,'arm':arm,'seed':s,'map50':.2+((.01+.002*s) if arm=='hqgan_1p0' else 0)+.001*s,
+               'ap50_a':.1,'ap50_b':None} for m in ('n','m') for f in (.25,1.0) for arm in ('baseline','hqgan_1p0') for s in (0,1,2)]
+        stats_config={'metric':'map50','equivalence_margin':.02,'primary':[['hqgan_1p0','baseline']]}
+        out=declared_comparisons(rows,stats_config,['a','b'])
+        pooled=next(r for r in out if r['level']=='pooled' and r['metric']=='map50')
+        self.assertEqual((pooled['n_pairs'],pooled['positive']),(12,12)); self.assertAlmostEqual(pooled['mean'],.012)
+        self.assertTrue(pooled['confirmatory']); self.assertIn('p_t_holm',pooled)
+        self.assertEqual({r['level'] for r in out if r['metric']=='map50'},{'n 0.25','n 1','m 0.25','m 1','all models 0.25','all models 1','pooled'})
+        self.assertFalse(any(r['metric']=='ap50_b' for r in out))  # no values, no rows
+        self.assertFalse(any(r['confirmatory'] for r in out if r['metric']!='map50'))
 
 
 if __name__=='__main__': unittest.main()

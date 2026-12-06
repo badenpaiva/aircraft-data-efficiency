@@ -1,134 +1,152 @@
-# SUTD experiment pipeline
+# Study pipeline
 
-This is the pipeline for the planned experiment. No study has been run with it yet. The two completed studies (`results/studies/sutd_full_v1` and `sutd_whole_patch_seed0_v1`) used an earlier split, GAN method and detector list; the current code cannot load them, and they stay as records. Dataset definitions are in [dataset preparation](prepare_detection.md); label policies are in [image review](review.md).
+One config, one study folder, one command per step: `scripts/detection_study.py`. Every step resumes
+after an interruption: rerun the same command. Dataset definitions are in
+[dataset preparation](prepare_detection.md), and the GAN is described in [HQGAN design](hqgan.md).
 
-## Settings and scope
+## The final study
 
-| Setting | Current value |
+`config/detection_study.yaml`:
+
+| Setting | Value |
 |---|---|
-| Dataset | SUTD aircraft_AI1 v4, split by capture unit |
+| Dataset | SUTD aircraft_AI1 v4, relabel v1, split by capture unit (`config/experiment.yaml`) |
 | Classes | missing-rivet, rust, scratch |
-| Real training fractions | 25%, 50%, 100% |
-| Seeds | 0, 1, 2 |
-| Detectors | YOLO26n (light, 2.6M parameters) and YOLO26m (heavy, 21.9M) |
-| HQGAN ratios | 0.5, 1, 2 synthetic composites per real image |
-| GAN budget | 20,000 steps per class and subset; 400 candidates per class |
-| Detector budget | 30 epochs, 640px, batch 8, AdamW, learning rate 0.001, mixed precision on GPUs that support it |
-| Evaluation | Fixed real validation split; last-epoch checkpoint |
+| Real training fractions | 25%, 50%, 100%: nested, whole capture groups |
+| Seeds | 0, 1, 2 (each seed draws its own subsets) |
+| Detectors | YOLO26n (2.6M parameters) and YOLO26m (21.9M) |
+| Arms | `baseline`; `classical`; `hqgan_0p5/1p0/2p0`; `copypaste_0p5/1p0/2p0` |
+| GANs | 27 (one per class and subset); 62,500 steps at batch 16 = 1,000 kimg; 1,000 samples each |
+| Detectors | 144 cells; 100 epochs for baseline, step-matched for the rest; 640 px, batch 8, AdamW, lr 0.001 |
+| Scoring | Last epoch on the validation split; the test split once at the end |
+| Analysis | Declared in the config: HQGAN vs baseline at each ratio is primary, with an equivalence margin of 0.02 mAP50 |
 
-Each fraction/seed has its own class-specific GANs. Within that subset, models and ratios share the generated pool. Never use a full-pool GAN to supply a reduced-data subset. Real subsets are nested within each seed and are made of whole capture groups, so the achieved image count can be smaller than the requested fraction.
+**Arms.**
+- `classical` adds one rotated, flipped and noised copy of each real image.
+- `hqgan_<r>` adds r composites per real image: each composite is a real training image with screened GAN
+  samples pasted near a real defect on skin-coloured pixels.
+- `copypaste_<r>` pastes the subset's real training crops into the same placements, so the two differ only
+  in the pasted pixels.
+- Smaller ratios use the first part of the same composite order.
 
-The configuration defines six arms: real-only, two classical augmentation controls and three HQGAN ratios. The source plan therefore holds 108 detector cells (3 fractions, 3 seeds, 6 arms, 2 models) and 27 GANs. Controls are comparisons on the same SUTD data, not a separate dataset pipeline.
+**Step matching.** With `training.step_matched`, each arm trains for
+`round(100 / (1 + added images per real image))` epochs: 50 for classical, 67 / 50 / 33 for ratios
+0.5 / 1 / 2. Every arm then takes about the same number of optimizer steps.
 
-## Setup on the machine that will run it
+**Rough GPU time on an RTX 2070:**
+- GANs: about 3.1 h each, about 84 h in all.
+- Detector cells: about 20 min each, about 48 h in all.
 
-Plans store absolute paths, so create the plan on the machine that trains. From the repository root in PowerShell:
+## Setup on the training machine
+
+From the repository root in PowerShell:
 
 ```powershell
 python -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements-study.txt
-
-# NVIDIA GPU: replace the CPU-only PyTorch with a CUDA build of the same version.
+# NVIDIA GPU: replace the CPU-only PyTorch with the CUDA build of the same version.
 & $python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
-
 & $python scripts/setup_detection_study.py
+& $python -m pytest -q
 ```
 
-- **Data is not in git.** Copy `data/processed/sutd_v4_relabel_v1_units` (the active export) from the machine that prepared it; the export holds its own images and works from any location. The raw download under `data/raw/` is only needed to rebuild the export.
-- **CUDA build.** `cu126` is PyTorch's CUDA 12.6 build; its [previous-versions page](https://pytorch.org/get-started/previous-versions/) lists the builds available for 2.14.1. Pick one your driver supports.
-- **Setup** downloads the detector weights and ends with one line saying whether PyTorch can use a GPU. If it says no, runs fall back to the CPU and take many times longer.
-- **Device.** Every command takes `--device`; the default `auto` uses the first CUDA GPU when there is one. A resumed run must use the device it started on. GPU runs are not bit-for-bit repeatable.
-- **Memory.** YOLO26m at batch 8 and 640px has not been run on a GPU here. If it runs out of memory, lower `training.batch_size` in the study config before planning; the value applies to both detectors. Set `training.workers` to 0 if data loading misbehaves.
+- **Data is not in git.** Copy `data/processed/sutd_v4_relabel_v1_units` from the machine that prepared it.
+- **Setup output.** Setup fetches the detector weights and ends with one line saying whether PyTorch can
+  use a GPU.
+- **Device.** Every command takes `--device` (default `auto`: the first CUDA GPU). A resumed GAN must use
+  the device it started on.
+- **Memory.** YOLO26m peaks at about 4.5 GiB at batch 8 on the 8 GiB RTX 2070.
+
+## Run order
 
 ```powershell
-# One config per study, named <YYYYMMDD>_<dataset>_<purpose> (purpose: smoke, pilot or main).
-$source = 'results/studies/20261117_sutdv4_pilot'
-& $python scripts/detection_study.py plan --config config/studies/20261117_sutdv4_pilot.yaml
+# 0. Optional gate: the whole pipeline on 9-image subsets, 1 epoch, 2 GAN steps, on the CPU (~15 min).
+& $python scripts/detection_study.py plan --smoke
+$smoke = 'results/studies/smoke/detection_study'
+& $python scripts/detection_study.py gan --study $smoke --device cpu
+& $python scripts/detection_study.py run --study $smoke --device cpu
+
+# 1. Freeze the study: subsets, expanded arms, epochs, hypotheses, code, data and weight hashes.
+& $python scripts/detection_study.py plan
+$study = 'results/studies/detection_study'
+
+# 2. Baseline and classical cells need no GAN; they can run first.
+& $python scripts/detection_study.py run --study $study --arms baseline classical
+
+# 3. GANs. Pilot one subset first; look at its sheets and quality.json before the rest.
+& $python scripts/detection_study.py gan --study $study --subset seed0_f10000
+& $python scripts/detection_study.py gan --study $study
+
+# 4. Composites and their review sheets (run builds them too, but look first).
+& $python scripts/detection_study.py composites --study $study
+
+# 5. The remaining cells, then the report on validation.
+& $python scripts/detection_study.py run --study $study
+& $python scripts/detection_study.py report --study $study
+
+# 6. Once, at the end: the reserved test split.
+& $python scripts/detection_study.py finalize-test --study $study
 ```
 
-The study folder takes the config's name (`--output` overrides it; `--smoke` plans go under `results/studies/smoke/`). Studies derived from another study append `__<what>`, e.g. `20261117_sutdv4_pilot__wp-s0`. Saved paths are relative to the repo root, so the repo can be moved or copied without breaking its studies.
+`run` and `finalize-test` take `--models`, `--arms`, `--limit-jobs` and `--retry-failed`. Completed cells are
+skipped, and an interrupted detector resumes from its last checkpoint. If that checkpoint is truncated, the
+cell starts again and the broken folder is kept as `<run>_unreadable_N`.
 
-Plans freeze settings, source identities, subsets, model-weight hashes and implementation identity. Do not edit a saved `plan.json`. Use a new plan when changing data, code or methods.
+**Frozen code.** The plan records a hash of `src/study`, `src/augmentation/hqgan`, `src/detection_pipeline.py`
+and `src/training_progress.py`. Editing any of them makes every command refuse the study, so finish the code
+first and plan last. Analysis-only scripts in `tools/` are outside the hash.
 
-## Train GANs and generate candidates
+## What to check between steps
 
-```powershell
-& $python scripts/detection_study.py gan --study $source
-```
+- **After each GAN:** look at
+  - `gan/<subset>/<class>/training/sheets/step_*.png`: the samples should look like defects, not texture
+    or copies;
+  - `losses.jsonl`: the diffusion horizon should stay well below 500;
+  - `quality.json`: FID and KID next to the same-size real-vs-real reference, and the near-copy fraction.
+- **After composites:** check `augmentation/<subset>/<kind>/sheet.jpg` (48 zoomed composites, pasted boxes in
+  red) and the `stats` in `placements.json`, especially `fallbacks`.
+- **Screening.** Screening keeps a GAN sample only if it has none of these problems:
+  - it is too small;
+  - it has too little contrast;
+  - it is blurrier than the 5th percentile of the subset's real crops of that class;
+  - it duplicates an earlier sample, exactly or nearly.
 
-This trains all planned class/subset GANs, generates candidates and screens them. Add `--subset seed0_f02500` to work on one subset. Omit it to process all planned seeds and fractions. Each GAN run writes `sheets/step_NNNNNN.png`; look at them before going further (see [HQGAN design](hqgan.md)).
+  Results are in `gan/<subset>/<class>/screening.json`.
 
-Rerun the same command after an interruption. Completed GANs and candidate queues are reused; interrupted GANs resume from the saved checkpoint. Keep settings, total steps and device unchanged. Progress lost since the last checkpoint must be repeated. Standalone generation commands are diagnostic utilities; the study command provides the subset-bound candidates used here.
-
-For a single-class pilot outside a study:
-
-```powershell
-& $python scripts/prepare_hqgan.py --output data/interim/sutd_v4_relabel_v1_units_gan_patches
-& $python scripts/train_hqgan.py --class-name rust --steps 20000 --name pilot_rust
-```
-
-## Prepare synthetic training images
-
-```powershell
-& $python scripts/whole_patch_study.py prepare --source $source --seed 0
-$study = "${source}__wp-s0"
-```
-
-Preparation verifies candidate and checkpoint identities, selects only technical-pass candidates, requires at least one passing candidate for every class, and creates enough composites for ratio 2. It preserves real-image labels and adds the core of each inserted patch as an approximate defect box; the core follows from the GAN's crop rule (see [HQGAN design](hqgan.md#crops-placement-and-labels)). Patches may be reused at different placements; finished composites are not duplicated to fill quotas. Lower ratios use nested deterministic prefixes of the same composite pool.
-
-The source study and its review decisions remain unchanged. The derived plan records source identity, script hash, manifest hashes and approximate-label status. Completed preparation manifests are verified and reused. Use a new output directory when inputs or label policies change.
-
-## Train and resume detectors
-
-```powershell
-& $python scripts/whole_patch_study.py run --study $study
-```
-
-This is the entry point for the automatically labelled HQGAN arms. It trains both models at all three ratios and three fractions for the selected seed: 18 cells. It also evaluates each completed model on validation data. It supports `--models`, `--arms`, `--limit-jobs` and `--retry-failed`. Repeat `prepare` and `run` with `--seed 1` and `--seed 2` and their own output directories for the other seeds.
-
-```powershell
-# Retry failed cells only after resolving the cause; completed cells are skipped.
-& $python scripts/whole_patch_study.py run --study $study --retry-failed
-```
-
-After interruption, repeat the run command with the same study. Saved detector checkpoints are resumed where supported; if only evaluation failed, trained weights are reused. Do not change the frozen training implementation or `whole_patch_study.py` mid-study. Keep the machine awake during training. ETA is an estimate for the stage shown, not necessarily the remaining experiment.
-
-For matched SUTD controls, the source study runner trains the baseline and classical arms:
-
-```powershell
-& $python scripts/detection_study.py run --study $source --arms baseline classical_light classical_heavy
-```
-
-That command covers all seeds and fractions in the source plan, 54 cells; it has no seed filter. Avoid competing training processes on one device unless that resource use is intentional.
-
-## Results and interpretation
-
-Under the detector study directory:
+## Study folder
 
 | Path | Contents |
 |---|---|
-| `status.json` | Pending, running, complete or failed job states |
-| `training.stdout.log`, `training.stderr.log` | Logs from the background launch; a foreground CLI invocation prints to the terminal |
-| `runs/<job>/job.json` | Model, subset, ratio and training-input provenance |
-| `runs/<job>/training/` | Checkpoints, training history and completion/timing records |
-| `runs/<job>/val/metrics.json` | Validation mAP50, mAP50-95, per-class AP, precision, recall and F1 |
-| `runs/<job>/val/predictions.json` | Saved predictions |
-| `runs/<job>/val/previews/` | Green annotation boxes and red model predictions |
-| `report/` | Combined tables, figures and results draft |
+| `plan.json`, `status.json` | Frozen plan; state of each detector cell |
+| `subsets/<subset>/` | Real training images of each subset |
+| `gan/<subset>/patches*/` | Real training crops (the GAN's data and the copy-paste candidates) |
+| `gan/<subset>/<class>/` | `training/`, `candidates/`, `screening.json`, `quality.json` |
+| `augmentation/<subset>/classical/` | Classical copies |
+| `augmentation/<subset>/placements.json`, `hqgan/`, `copypaste/` | Shared placements and composites |
+| `runs/<job>/` | `job.json`, `training/`, `val/` and `test/` metrics, predictions and previews |
+| `report/` | Tables, `declared_comparisons.csv`, `gan_quality.csv`, `results.md`, figures |
+| `test_lock.json` | Written by `finalize-test`, with the analysis it was run under |
 
-A job such as `seed0_f02500__hqgan_0p5__yolo26m` means seed 0, 25% real training data, ratio 0.5, and YOLO26m. Scores in JSON are fractions: 0.4124 means 41.24%.
+A job such as `seed0_f02500__hqgan_0p5__yolo26m` means seed 0, 25% real training data, HQGAN at ratio 0.5,
+and YOLO26m. Scores are fractions: 0.164 means 16.4% mAP50.
 
-The run command generates a report at the end of its invocation. To refresh a partial report without launching training:
+## Reading the report
+
+`report/results.md` lists the declared comparisons, pooled over models, fractions and seeds. Each row gives:
+- the mean difference and its 95% interval over seeds;
+- **at most**: the one-sided 95% upper bound on the gain;
+- the TOST p for equivalence within ±0.02;
+- the t-test p, Holm-corrected within its family;
+- an image-bootstrap interval.
+
+Per cell, per fraction and per class rows are in `declared_comparisons.csv`. Only the primary family's pooled
+rows are confirmatory; everything else is descriptive. A null result with a small "at most" bound is a
+finding: HQGAN adds no more than that bound.
+
+## Single-class GAN pilots outside a study
 
 ```powershell
-& $python scripts/detection_study.py report --study $study
+& $python scripts/prepare_hqgan.py --output data/interim/sutd_v4_relabel_v1_units_gan_patches
+& $python scripts/train_hqgan.py --config config/hqgan_sutd_projected_b16.yaml --class-name rust --steps 62500 --name pilot_rust
 ```
-
-Compare each augmented run with a matching real-only model, fraction, seed and split. A larger synthetic ratio is not automatically better. Automatically labelled results must retain their approximate-label description. One seed does not establish repeatability. mAP50 is not image-classification accuracy; inspect recall and stricter localization metrics too.
-
-## Evaluation and verification boundaries
-
-The automatic-label entry point (`whole_patch_study.py`) exposes validation evaluation only. The reserved test split is not used to select methods, thresholds or labels. Reviewed-image runs can use `detection_study.py finalize-test` only after the recipe is frozen; do not use that as a shortcut to finalize the whole-patch study.
-
-Regression coverage includes split/group isolation, COCO conversion, GAN resume, screening receipts, review exchange, label transforms, nested synthetic quotas and detector evaluation. Run relevant tests when changing those components. A passing test verifies code behavior, not image realism or detection usefulness.

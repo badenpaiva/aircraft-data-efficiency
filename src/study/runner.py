@@ -2,7 +2,6 @@
 import copy
 import itertools
 import json
-import math
 from pathlib import Path
 import platform
 import subprocess
@@ -12,8 +11,8 @@ import traceback
 import yaml
 
 from detection_pipeline import ROOT,load_config,rel,resolve,sha256,write_json,versions
-from .data import inventory,nested_subsets,identity,bounded_sample,gan_smoke_sample,runtime_yaml
-from .augmentation import classical,approved_composites,ReviewRequired
+from .data import inventory,nested_subsets,identity,bounded_sample,gan_smoke_sample,runtime_yaml,subset_records
+from .augmentation import classical
 from .metrics import evaluate
 from training_progress import Progress
 from .screening import settings_for
@@ -24,9 +23,60 @@ def code_identity():
     return identity({p.relative_to(ROOT).as_posix():sha256(p) for p in files})
 
 
+KINDS=('baseline','classical','hqgan','copypaste')
+PASTED=('hqgan','copypaste')
+
+
 def training_settings(config,arm):
     """The study's training recipe with the arm's own overrides (arms.<name>.training) applied."""
     return {**config['training'],**config['arms'][arm].get('training',{})}
+
+
+def ratio_suffix(ratio):
+    """0.5 -> '0p5', 1 -> '1p0', 0.25 -> '0p25'."""
+    text=f'{float(ratio):g}'
+    return (text if '.' in text else text+'.0').replace('.','p')
+
+
+def added_per_real(arm):
+    """Extra training images per real image that an arm adds."""
+    return arm.get('copies_per_real',0) if arm['kind']=='classical' else arm.get('synthetic_ratio',0) if arm['kind'] in PASTED else 0
+
+
+def expand_arms(arms,training):
+    """One arm per ratio for pasted kinds (arms.<name>.ratios: [0.5, 1] -> <name>_0p5, <name>_1p0), and,
+    with training.step_matched, epochs = round(training.epochs / (1 + added images per real image)) for
+    every arm, so all arms take about the same number of optimizer steps (scores come from the last epoch)."""
+    expanded={}
+    for name,arm in arms.items():
+        if arm.get('kind') not in KINDS: raise ValueError(f'Arm {name}: kind must be one of {KINDS}')
+        if arm['kind'] in PASTED:
+            if 'synthetic_ratio' in arm: raise ValueError(f'Arm {name}: give ratios: [...], not synthetic_ratio')
+            ratios=arm.get('ratios')
+            if not ratios or len(set(ratios))!=len(ratios) or any(not isinstance(r,(int,float)) or isinstance(r,bool) or r<=0 for r in ratios):
+                raise ValueError(f'Arm {name}: ratios must be distinct positive numbers')
+            for r in ratios:
+                expanded[f'{name}_{ratio_suffix(r)}']={**{k:v for k,v in arm.items() if k!='ratios'},'synthetic_ratio':float(r)}
+        else:
+            if name in PASTED+('placements',): raise ValueError(f'Arm name {name!r} is reserved for composite folders')
+            expanded[name]=copy.deepcopy(arm)
+    if training.get('step_matched'):
+        for name,arm in expanded.items():
+            if 'epochs' in arm.get('training',{}): raise ValueError(f'Arm {name}: set epochs by step matching or by hand, not both')
+            if added_per_real(arm): arm['training']={**arm.get('training',{}),'epochs':round(training['epochs']/(1+added_per_real(arm)))}
+    return expanded
+
+
+def check_statistics(statistics,arms):
+    """The analysis declared before any run: comparisons are [arm_a, arm_b] pairs, read as a - b."""
+    margin=statistics.get('equivalence_margin')
+    if not isinstance(margin,(int,float)) or isinstance(margin,bool) or margin<=0: raise ValueError('statistics.equivalence_margin must be positive')
+    if statistics.get('metric') not in ('map50','map50_95'): raise ValueError('statistics.metric must be map50 or map50_95')
+    if not statistics.get('primary'): raise ValueError('statistics.primary must list at least one comparison')
+    for family in ('primary','secondary'):
+        for pair in statistics.get(family,[]):
+            if len(pair)!=2 or pair[0]==pair[1] or any(a not in arms for a in pair):
+                raise ValueError(f'statistics.{family}: {pair} must name two different planned arms {sorted(arms)}')
 
 
 def plan(config_path,output,smoke=False,gan_steps=None):
@@ -37,15 +87,15 @@ def plan(config_path,output,smoke=False,gan_steps=None):
         config['gan']['steps']=gan_steps
     if experiment['task']['type']!='detection': raise ValueError('Detection only')
     if not config['seeds'] or len(set(config['seeds']))!=len(config['seeds']): raise ValueError('Unique seeds required')
-    if not config['models'] or any(m['backend'] not in ('ultralytics','yolox') for m in config['models'].values()):
-        raise ValueError('Unsupported/empty model grid')
-    if not config['arms'] or any(a['kind'] not in ('baseline','classical','hqgan') for a in config['arms'].values()):
-        raise ValueError('Unsupported/empty detection arms; CHPDNet belongs to segmentation')
+    if not config['models'] or any(m['backend']!='ultralytics' for m in config['models'].values()):
+        raise ValueError('Models must be a non-empty set of Ultralytics detectors')
+    if not config['arms']: raise ValueError('No detection arms')
+    config['arms']=expand_arms(config['arms'],config['training'])
+    if config['statistics']['reference_arm'] not in config['arms']: raise ValueError('statistics.reference_arm is not a planned arm')
+    check_statistics(config['statistics'],config['arms'])
     for arm in config['arms']:
         augmentation=training_settings(config,arm).get('ultralytics_augmentation','none')
         if augmentation not in ('none','standard'): raise ValueError('ultralytics_augmentation must be none or standard')
-        if augmentation!='none' and any(m['backend']!='ultralytics' for m in config['models'].values()):
-            raise ValueError('ultralytics_augmentation applies to Ultralytics models only')
     if smoke:
         config=copy.deepcopy(config)
         config['fractions']=[.05,.1]; config['seeds']=[0]
@@ -60,7 +110,7 @@ def plan(config_path,output,smoke=False,gan_steps=None):
         for subset in nested_subsets(records,config['fractions'],seed,len(names),config['min_instances_per_class']).values():
             key=f'seed{seed}_f{round(subset["fraction"]*10000):05d}'
             if smoke:
-                sampler = gan_smoke_sample if any(a['kind']=='hqgan' for a in config['arms'].values()) else bounded_sample
+                sampler = gan_smoke_sample if any(a['kind'] in PASTED for a in config['arms'].values()) else bounded_sample
                 rows=sampler([r for r in records if r['export_stem'] in subset['stems']],9,len(names))
                 subset.update(stems=[r['export_stem'] for r in rows],images=len(rows),
                     actual_fraction=len(rows)/sum(r['split']=='train' for r in records),
@@ -104,11 +154,6 @@ def load_plan(directory,verify_data=True):
     return payload
 
 
-def subset_records(payload,key):
-    stems=set(payload['subsets'][key]['stems'])
-    return [r for r in payload['records'] if r['split']=='train' and r['export_stem'] in stems]
-
-
 def evaluation_records(payload,split):
     rows=[r for r in payload['records'] if r['split']==split]
     return bounded_sample(rows,9,len(payload['names'])) if payload['smoke'] else rows
@@ -132,14 +177,8 @@ def train_records(directory,payload,job):
                 cache.rename(cache.with_name(cache.name+f'_incomplete_{attempt}'))
             augmented=classical(real,arm,cache,job['seed'])
     else:
-        review=directory/'gan'/job['subset']/'composites/review.json'
-        if not review.exists(): raise ReviewRequired(f'Missing reviewed HQGAN composites: {rel(review)}')
-        augmented=approved_composites(review,payload['subsets'][job['subset']]['identity'],real,payload['smoke'])
-        count=math.ceil(len(real)*arm['synthetic_ratio'])
-        # Same deterministic prefix for every ratio/model. Never silently recycle images.
-        augmented=sorted(augmented,key=lambda r:identity([job['seed'],r['export_stem']]))
-        if len(augmented)<count: raise ReviewRequired(f'Need {count} approved composites; have {len(augmented)}')
-        augmented=augmented[:count]
+        from .composites import composite_records
+        return composite_records(directory,payload,job)
     return real+augmented,len(augmented)
 
 
@@ -168,7 +207,8 @@ def run(directory,device='auto',models=None,arms=None,limit=None,retry=False,fin
         if payload['smoke']: raise ValueError('Smoke studies cannot evaluate the reserved test set')
         # Lock predeclared plan before touching test data; validation outcomes cannot alter the plan.
         write_json(directory/'test_lock.json',{'plan_identity':payload['plan_identity'],'code_identity':payload['code_identity'],
-                    'note':'Test results must not be used to tune this frozen study.'})
+                    'statistics':payload['config']['statistics'],
+                    'note':'The analysis above was fixed in the plan before any run. Test results must not be used to tune this study.'})
     split='test' if finalize else 'val'
     eligible=[j for j in payload['jobs']
               if (not models or j['model'] in models) and (not arms or j['arm'] in arms)
@@ -197,7 +237,7 @@ def run(directory,device='auto',models=None,arms=None,limit=None,retry=False,fin
             if (out/'job.json').exists() and json.loads((out/'job.json').read_text())!=job_manifest:
                 raise ValueError('Training inputs changed after job started; create a new study')
             write_json(out/'job.json',job_manifest)
-            detector=Detector(config['models'][job['model']],payload['names'],training_settings(config,job['arm']),config['yolox'],device)
+            detector=Detector(config['models'][job['model']],payload['names'],training_settings(config,job['arm']),device)
             train_complete=out/'training/train_complete.json'
             if train_complete.exists():
                 meta=json.loads(train_complete.read_text())
@@ -221,12 +261,11 @@ def run(directory,device='auto',models=None,arms=None,limit=None,retry=False,fin
             status[job['id']]={'status':'complete','validation_metrics':rel(out/'val/metrics.json'),
                                'test_metrics':rel(target) if finalize else previous.get('test_metrics')}
             print(f'Complete {job["id"]} {split}: mAP50={metrics["map50"]:.4f}',flush=True)
-        except ReviewRequired as exc:
-            status[job['id']]={'status':'blocked_review','reason':str(exc)}
-            print(f'Review required: {job["id"]}: {exc}',flush=True)
         except Exception as exc:
-            status[job['id']]={'status':'complete' if finalize else 'failed',
-                              'test_status':'failed' if finalize else None,'reason':str(exc),'traceback':traceback.format_exc()}
+            if finalize:  # the cell's training and validation results stand; only the test evaluation failed
+                status[job['id']]={**previous,'test_status':'failed','reason':str(exc),'traceback':traceback.format_exc()}
+            else:
+                status[job['id']]={'status':'failed','reason':str(exc),'traceback':traceback.format_exc()}
             print(f'Failed {job["id"]}: {exc}',flush=True)
         finally:
             write_json(directory/'status.json',status)

@@ -1,0 +1,24 @@
+{
+  "checkpoint_sha256": "62a1cea1225fb1885087a6091b1b8eed53b0e18cdaba78a4dfe75ef06556b31b",
+  "shape_wh": [
+    128,
+    32
+  ],
+  "n_fake": 1000,
+  "n_real": 1080,
+  "fid": 30.725106934974974,
+  "kid_x1000": 4.036805753652284,
+  "kid_std_x1000": 2.357413393101969,
+  "fid_gan_half": 42.15917097465433,
+  "fid_floor": 34.64874950487126,
+  "kid_floor_x1000": -0.3475266411959943,
+  "kid_floor_std_x1000": 1.552412947784018,
+  "memorisation": {
+    "median_fake_to_real": 10.644507160028397,
+    "median_real_to_real": 10.040743065066717,
+    "real_to_real_p5": 7.019699819801236,
+    "near_copy_fraction": 0.048
+  },
+  "features": "pytorch-fid InceptionV3 pool3 (pt_inception-2015-12-05)",
+  "seed": 0
+}

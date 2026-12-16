@@ -1,0 +1,1156 @@
+Checking frozen study, dataset and model hashes...
+[Study queue - rough ETA] 0/144 attempts (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+
+Starting job 1/144: seed0_f02500__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:04 | ETA 00:11:33 | 0.28 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:07 | ETA 00:00:00 | 26.93 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__baseline__yolo26n test: mAP50=0.1798
+[Study queue - rough ETA] 1/144 attempts (0.7%) | elapsed 00:00:13 | ETA 00:31:10 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 2/144: seed0_f02500__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:50 | 1.76 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 38.14 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__baseline__yolo26m test: mAP50=0.1441
+[Study queue - rough ETA] 2/144 attempts (1.4%) | elapsed 00:00:21 | ETA 00:25:20 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 3/144: seed0_f02500__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:54 | 3.57 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.20 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__classical__yolo26n test: mAP50=0.1846
+[Study queue - rough ETA] 3/144 attempts (2.1%) | elapsed 00:00:33 | ETA 00:25:45 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 4/144: seed0_f02500__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:35 | 2.04 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.38 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__classical__yolo26m test: mAP50=0.1677
+[Study queue - rough ETA] 4/144 attempts (2.8%) | elapsed 00:00:41 | ETA 00:24:05 | 0.10 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 5/144: seed0_f02500__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:56 | 3.45 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 50.66 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__hqgan_0p5__yolo26n test: mAP50=0.1989
+[Study queue - rough ETA] 5/144 attempts (3.5%) | elapsed 00:00:58 | ETA 00:26:44 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 6/144: seed0_f02500__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:52 | 1.73 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.88 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__hqgan_0p5__yolo26m test: mAP50=0.1502
+[Study queue - rough ETA] 6/144 attempts (4.2%) | elapsed 00:01:08 | ETA 00:26:12 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 7/144: seed0_f02500__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:52 | 3.72 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.44 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__hqgan_1p0__yolo26n test: mAP50=0.1889
+[Study queue - rough ETA] 7/144 attempts (4.9%) | elapsed 00:01:20 | ETA 00:26:06 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 8/144: seed0_f02500__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:17 | 2.52 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.24 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__hqgan_1p0__yolo26m test: mAP50=0.1521
+[Study queue - rough ETA] 8/144 attempts (5.6%) | elapsed 00:01:31 | ETA 00:25:40 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 9/144: seed0_f02500__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:07 | 2.90 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.35 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__hqgan_2p0__yolo26n test: mAP50=0.2066
+[Study queue - rough ETA] 9/144 attempts (6.2%) | elapsed 00:01:42 | ETA 00:25:23 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 10/144: seed0_f02500__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:47 | 1.81 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.50 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__hqgan_2p0__yolo26m test: mAP50=0.1599
+[Study queue - rough ETA] 10/144 attempts (6.9%) | elapsed 00:01:52 | ETA 00:25:03 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 11/144: seed0_f02500__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:00 | 3.23 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.60 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__copypaste_0p5__yolo26n test: mAP50=0.1947
+[Study queue - rough ETA] 11/144 attempts (7.6%) | elapsed 00:02:04 | ETA 00:25:03 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 12/144: seed0_f02500__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:02:06 | 1.53 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 38.85 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__copypaste_0p5__yolo26m test: mAP50=0.1641
+[Study queue - rough ETA] 12/144 attempts (8.3%) | elapsed 00:02:14 | ETA 00:24:35 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 13/144: seed0_f02500__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:45 | 4.26 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.02 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__copypaste_1p0__yolo26n test: mAP50=0.1884
+[Study queue - rough ETA] 13/144 attempts (9.0%) | elapsed 00:02:25 | ETA 00:24:19 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 14/144: seed0_f02500__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:33 | 2.07 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.06 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__copypaste_1p0__yolo26m test: mAP50=0.1483
+[Study queue - rough ETA] 14/144 attempts (9.7%) | elapsed 00:02:34 | ETA 00:23:53 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 15/144: seed0_f02500__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:41 | 4.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.00 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__copypaste_2p0__yolo26n test: mAP50=0.2049
+[Study queue - rough ETA] 15/144 attempts (10.4%) | elapsed 00:02:45 | ETA 00:23:37 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 16/144: seed0_f02500__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:25 | 2.28 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.38 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f02500__copypaste_2p0__yolo26m test: mAP50=0.1702
+[Study queue - rough ETA] 16/144 attempts (11.1%) | elapsed 00:02:54 | ETA 00:23:11 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 17/144: seed0_f05000__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:34 | 5.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.41 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__baseline__yolo26n test: mAP50=0.2569
+[Study queue - rough ETA] 17/144 attempts (11.8%) | elapsed 00:03:01 | ETA 00:22:36 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 18/144: seed0_f05000__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:49 | 1.77 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.16 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__baseline__yolo26m test: mAP50=0.1888
+[Study queue - rough ETA] 18/144 attempts (12.5%) | elapsed 00:03:09 | ETA 00:22:03 | 0.10 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 19/144: seed0_f05000__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:04 | 3.03 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.75 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__classical__yolo26n test: mAP50=0.2153
+[Study queue - rough ETA] 19/144 attempts (13.2%) | elapsed 00:03:21 | ETA 00:22:03 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 20/144: seed0_f05000__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:50 | 1.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.13 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__classical__yolo26m test: mAP50=0.1867
+[Study queue - rough ETA] 20/144 attempts (13.9%) | elapsed 00:03:30 | ETA 00:21:39 | 0.10 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 21/144: seed0_f05000__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:53 | 3.61 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.00 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__hqgan_0p5__yolo26n test: mAP50=0.2466
+[Study queue - rough ETA] 21/144 attempts (14.6%) | elapsed 00:03:49 | ETA 00:22:21 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 22/144: seed0_f05000__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:36 | 2.01 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.90 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__hqgan_0p5__yolo26m test: mAP50=0.1977
+[Study queue - rough ETA] 22/144 attempts (15.3%) | elapsed 00:04:00 | ETA 00:22:10 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 23/144: seed0_f05000__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:52 | 3.74 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.97 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__hqgan_1p0__yolo26n test: mAP50=0.2052
+[Study queue - rough ETA] 23/144 attempts (16.0%) | elapsed 00:04:11 | ETA 00:22:00 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 24/144: seed0_f05000__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:02:07 | 1.52 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.71 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__hqgan_1p0__yolo26m test: mAP50=0.1645
+[Study queue - rough ETA] 24/144 attempts (16.7%) | elapsed 00:04:22 | ETA 00:21:50 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 25/144: seed0_f05000__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:55 | 3.53 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:03 | ETA 00:00:00 | 55.86 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__hqgan_2p0__yolo26n test: mAP50=0.2153
+[Study queue - rough ETA] 25/144 attempts (17.4%) | elapsed 00:04:33 | ETA 00:21:39 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 26/144: seed0_f05000__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:38 | 1.98 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.30 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__hqgan_2p0__yolo26m test: mAP50=0.1784
+[Study queue - rough ETA] 26/144 attempts (18.1%) | elapsed 00:04:44 | ETA 00:21:28 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 27/144: seed0_f05000__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:03 | 3.07 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.30 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__copypaste_0p5__yolo26n test: mAP50=0.2090
+[Study queue - rough ETA] 27/144 attempts (18.8%) | elapsed 00:04:58 | ETA 00:21:31 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 28/144: seed0_f05000__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:38 | 1.97 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.83 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__copypaste_0p5__yolo26m test: mAP50=0.1784
+[Study queue - rough ETA] 28/144 attempts (19.4%) | elapsed 00:05:08 | ETA 00:21:17 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 29/144: seed0_f05000__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:54 | 3.58 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.20 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__copypaste_1p0__yolo26n test: mAP50=0.2199
+[Study queue - rough ETA] 29/144 attempts (20.1%) | elapsed 00:05:19 | ETA 00:21:06 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 30/144: seed0_f05000__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:52 | 1.73 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.06 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__copypaste_1p0__yolo26m test: mAP50=0.1958
+[Study queue - rough ETA] 30/144 attempts (20.8%) | elapsed 00:05:30 | ETA 00:20:54 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 31/144: seed0_f05000__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:47 | 4.15 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.67 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__copypaste_2p0__yolo26n test: mAP50=0.2413
+[Study queue - rough ETA] 31/144 attempts (21.5%) | elapsed 00:05:41 | ETA 00:20:41 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 32/144: seed0_f05000__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:26 | 2.26 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.64 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f05000__copypaste_2p0__yolo26m test: mAP50=0.1756
+[Study queue - rough ETA] 32/144 attempts (22.2%) | elapsed 00:05:51 | ETA 00:20:29 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 33/144: seed0_f10000__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:34 | 5.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:03 | ETA 00:00:00 | 55.58 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__baseline__yolo26n test: mAP50=0.2431
+[Study queue - rough ETA] 33/144 attempts (22.9%) | elapsed 00:05:58 | ETA 00:20:06 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 34/144: seed0_f10000__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:39 | 1.96 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.63 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__baseline__yolo26m test: mAP50=0.2081
+[Study queue - rough ETA] 34/144 attempts (23.6%) | elapsed 00:06:06 | ETA 00:19:45 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 35/144: seed0_f10000__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:16 | 2.53 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.83 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__classical__yolo26n test: mAP50=0.2196
+[Study queue - rough ETA] 35/144 attempts (24.3%) | elapsed 00:06:22 | ETA 00:19:51 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 36/144: seed0_f10000__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:29 | 2.17 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.41 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__classical__yolo26m test: mAP50=0.1955
+[Study queue - rough ETA] 36/144 attempts (25.0%) | elapsed 00:06:32 | ETA 00:19:35 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 37/144: seed0_f10000__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:51 | 3.81 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.26 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__hqgan_0p5__yolo26n test: mAP50=0.2184
+[Study queue - rough ETA] 37/144 attempts (25.7%) | elapsed 00:07:00 | ETA 00:20:14 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 38/144: seed0_f10000__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:34 | 2.06 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.70 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__hqgan_0p5__yolo26m test: mAP50=0.2000
+[Study queue - rough ETA] 38/144 attempts (26.4%) | elapsed 00:07:12 | ETA 00:20:06 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 39/144: seed0_f10000__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:59 | 3.28 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.64 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__hqgan_1p0__yolo26n test: mAP50=0.2198
+[Study queue - rough ETA] 39/144 attempts (27.1%) | elapsed 00:07:25 | ETA 00:19:57 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 40/144: seed0_f10000__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:53 | 1.71 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.35 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__hqgan_1p0__yolo26m test: mAP50=0.2008
+[Study queue - rough ETA] 40/144 attempts (27.8%) | elapsed 00:07:37 | ETA 00:19:49 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 41/144: seed0_f10000__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:53 | 3.66 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 55.00 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__hqgan_2p0__yolo26n test: mAP50=0.2246
+[Study queue - rough ETA] 41/144 attempts (28.5%) | elapsed 00:07:50 | ETA 00:19:40 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 42/144: seed0_f10000__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:57 | 1.65 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.33 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__hqgan_2p0__yolo26m test: mAP50=0.1889
+[Study queue - rough ETA] 42/144 attempts (29.2%) | elapsed 00:08:02 | ETA 00:19:31 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 43/144: seed0_f10000__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:01 | 3.17 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.25 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__copypaste_0p5__yolo26n test: mAP50=0.2211
+[Study queue - rough ETA] 43/144 attempts (29.9%) | elapsed 00:08:26 | ETA 00:19:47 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 44/144: seed0_f10000__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:47 | 1.80 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.46 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__copypaste_0p5__yolo26m test: mAP50=0.1886
+[Study queue - rough ETA] 44/144 attempts (30.6%) | elapsed 00:08:40 | ETA 00:19:42 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 45/144: seed0_f10000__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:56 | 3.45 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.11 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__copypaste_1p0__yolo26n test: mAP50=0.2195
+[Study queue - rough ETA] 45/144 attempts (31.2%) | elapsed 00:08:55 | ETA 00:19:36 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 46/144: seed0_f10000__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:42 | 1.88 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.75 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__copypaste_1p0__yolo26m test: mAP50=0.2078
+[Study queue - rough ETA] 46/144 attempts (31.9%) | elapsed 00:09:09 | ETA 00:19:30 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 47/144: seed0_f10000__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:53 | 3.66 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 50.48 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__copypaste_2p0__yolo26n test: mAP50=0.2231
+[Study queue - rough ETA] 47/144 attempts (32.6%) | elapsed 00:09:24 | ETA 00:19:23 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 48/144: seed0_f10000__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:40 | 1.93 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.93 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed0_f10000__copypaste_2p0__yolo26m test: mAP50=0.1938
+[Study queue - rough ETA] 48/144 attempts (33.3%) | elapsed 00:09:38 | ETA 00:19:16 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 49/144: seed1_f02500__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:31 | 6.21 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.48 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__baseline__yolo26n test: mAP50=0.2073
+[Study queue - rough ETA] 49/144 attempts (34.0%) | elapsed 00:09:47 | ETA 00:18:58 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 50/144: seed1_f02500__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:33 | 2.08 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.59 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__baseline__yolo26m test: mAP50=0.1539
+[Study queue - rough ETA] 50/144 attempts (34.7%) | elapsed 00:09:55 | ETA 00:18:38 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 51/144: seed1_f02500__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:53 | 3.67 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.74 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__classical__yolo26n test: mAP50=0.1759
+[Study queue - rough ETA] 51/144 attempts (35.4%) | elapsed 00:10:06 | ETA 00:18:25 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 52/144: seed1_f02500__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:48 | 1.79 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.36 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__classical__yolo26m test: mAP50=0.1664
+[Study queue - rough ETA] 52/144 attempts (36.1%) | elapsed 00:10:14 | ETA 00:18:06 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 53/144: seed1_f02500__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:58 | 3.35 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 49.64 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__hqgan_0p5__yolo26n test: mAP50=0.1908
+[Study queue - rough ETA] 53/144 attempts (36.8%) | elapsed 00:10:30 | ETA 00:18:02 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 54/144: seed1_f02500__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:25 | 2.26 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.17 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__hqgan_0p5__yolo26m test: mAP50=0.1625
+[Study queue - rough ETA] 54/144 attempts (37.5%) | elapsed 00:10:41 | ETA 00:17:48 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 55/144: seed1_f02500__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:46 | 4.16 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.72 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__hqgan_1p0__yolo26n test: mAP50=0.2185
+[Study queue - rough ETA] 55/144 attempts (38.2%) | elapsed 00:10:52 | ETA 00:17:36 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 56/144: seed1_f02500__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:49 | 1.77 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.38 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__hqgan_1p0__yolo26m test: mAP50=0.1577
+[Study queue - rough ETA] 56/144 attempts (38.9%) | elapsed 00:11:03 | ETA 00:17:22 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 57/144: seed1_f02500__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:52 | 3.73 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.96 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__hqgan_2p0__yolo26n test: mAP50=0.1991
+[Study queue - rough ETA] 57/144 attempts (39.6%) | elapsed 00:11:14 | ETA 00:17:08 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 58/144: seed1_f02500__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:55 | 1.68 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.14 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__hqgan_2p0__yolo26m test: mAP50=0.1590
+[Study queue - rough ETA] 58/144 attempts (40.3%) | elapsed 00:11:24 | ETA 00:16:55 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 59/144: seed1_f02500__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:02 | 3.10 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 49.27 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__copypaste_0p5__yolo26n test: mAP50=0.1890
+[Study queue - rough ETA] 59/144 attempts (41.0%) | elapsed 00:11:36 | ETA 00:16:43 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 60/144: seed1_f02500__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:33 | 2.07 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.04 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__copypaste_0p5__yolo26m test: mAP50=0.1619
+[Study queue - rough ETA] 60/144 attempts (41.7%) | elapsed 00:11:46 | ETA 00:16:28 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 61/144: seed1_f02500__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:42 | 4.59 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.76 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__copypaste_1p0__yolo26n test: mAP50=0.1835
+[Study queue - rough ETA] 61/144 attempts (42.4%) | elapsed 00:11:56 | ETA 00:16:14 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 62/144: seed1_f02500__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:27 | 2.23 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.55 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__copypaste_1p0__yolo26m test: mAP50=0.1584
+[Study queue - rough ETA] 62/144 attempts (43.1%) | elapsed 00:12:05 | ETA 00:15:58 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 63/144: seed1_f02500__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:41 | 4.66 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.56 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__copypaste_2p0__yolo26n test: mAP50=0.1959
+[Study queue - rough ETA] 63/144 attempts (43.8%) | elapsed 00:12:14 | ETA 00:15:44 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 64/144: seed1_f02500__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:31 | 2.13 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.18 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f02500__copypaste_2p0__yolo26m test: mAP50=0.1601
+[Study queue - rough ETA] 64/144 attempts (44.4%) | elapsed 00:12:23 | ETA 00:15:29 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 65/144: seed1_f05000__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:35 | 5.48 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.24 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__baseline__yolo26n test: mAP50=0.2016
+[Study queue - rough ETA] 65/144 attempts (45.1%) | elapsed 00:12:31 | ETA 00:15:13 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 66/144: seed1_f05000__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:49 | 1.77 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.16 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__baseline__yolo26m test: mAP50=0.1783
+[Study queue - rough ETA] 66/144 attempts (45.8%) | elapsed 00:12:39 | ETA 00:14:57 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 67/144: seed1_f05000__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:58 | 3.35 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:03 | ETA 00:00:00 | 55.56 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__classical__yolo26n test: mAP50=0.2100
+[Study queue - rough ETA] 67/144 attempts (46.5%) | elapsed 00:12:51 | ETA 00:14:46 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 68/144: seed1_f05000__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:25 | 2.28 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.53 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__classical__yolo26m test: mAP50=0.1671
+[Study queue - rough ETA] 68/144 attempts (47.2%) | elapsed 00:12:59 | ETA 00:14:31 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 69/144: seed1_f05000__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:01 | 3.15 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 50.79 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__hqgan_0p5__yolo26n test: mAP50=0.2092
+[Study queue - rough ETA] 69/144 attempts (47.9%) | elapsed 00:13:19 | ETA 00:14:28 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 70/144: seed1_f05000__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:44 | 1.86 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.57 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__hqgan_0p5__yolo26m test: mAP50=0.1871
+[Study queue - rough ETA] 70/144 attempts (48.6%) | elapsed 00:13:30 | ETA 00:14:16 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 71/144: seed1_f05000__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:55 | 3.53 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.25 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__hqgan_1p0__yolo26n test: mAP50=0.2078
+[Study queue - rough ETA] 71/144 attempts (49.3%) | elapsed 00:13:41 | ETA 00:14:04 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 72/144: seed1_f05000__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:30 | 2.15 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.36 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__hqgan_1p0__yolo26m test: mAP50=0.1842
+[Study queue - rough ETA] 72/144 attempts (50.0%) | elapsed 00:13:52 | ETA 00:13:52 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 73/144: seed1_f05000__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:53 | 3.61 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.08 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__hqgan_2p0__yolo26n test: mAP50=0.2191
+[Study queue - rough ETA] 73/144 attempts (50.7%) | elapsed 00:14:03 | ETA 00:13:40 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 74/144: seed1_f05000__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:43 | 1.88 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.17 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__hqgan_2p0__yolo26m test: mAP50=0.1802
+[Study queue - rough ETA] 74/144 attempts (51.4%) | elapsed 00:14:13 | ETA 00:13:27 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 75/144: seed1_f05000__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:54 | 3.58 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.67 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__copypaste_0p5__yolo26n test: mAP50=0.2279
+[Study queue - rough ETA] 75/144 attempts (52.1%) | elapsed 00:14:27 | ETA 00:13:18 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 76/144: seed1_f05000__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:51 | 1.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.64 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__copypaste_0p5__yolo26m test: mAP50=0.1739
+[Study queue - rough ETA] 76/144 attempts (52.8%) | elapsed 00:14:38 | ETA 00:13:05 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 77/144: seed1_f05000__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:54 | 3.59 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.12 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__copypaste_1p0__yolo26n test: mAP50=0.2210
+[Study queue - rough ETA] 77/144 attempts (53.5%) | elapsed 00:14:48 | ETA 00:12:53 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 78/144: seed1_f05000__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:57 | 1.65 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 38.90 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__copypaste_1p0__yolo26m test: mAP50=0.1764
+[Study queue - rough ETA] 78/144 attempts (54.2%) | elapsed 00:14:59 | ETA 00:12:41 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 79/144: seed1_f05000__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:52 | 3.69 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.26 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__copypaste_2p0__yolo26n test: mAP50=0.1934
+[Study queue - rough ETA] 79/144 attempts (54.9%) | elapsed 00:15:09 | ETA 00:12:28 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 80/144: seed1_f05000__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:50 | 1.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.39 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f05000__copypaste_2p0__yolo26m test: mAP50=0.1837
+[Study queue - rough ETA] 80/144 attempts (55.6%) | elapsed 00:15:20 | ETA 00:12:16 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 81/144: seed1_f10000__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:30 | 6.42 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.10 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__baseline__yolo26n test: mAP50=0.2337
+[Study queue - rough ETA] 81/144 attempts (56.2%) | elapsed 00:15:27 | ETA 00:12:01 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 82/144: seed1_f10000__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:47 | 1.80 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.21 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__baseline__yolo26m test: mAP50=0.1997
+[Study queue - rough ETA] 82/144 attempts (56.9%) | elapsed 00:15:35 | ETA 00:11:47 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 83/144: seed1_f10000__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:03 | 3.08 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.15 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__classical__yolo26n test: mAP50=0.2301
+[Study queue - rough ETA] 83/144 attempts (57.6%) | elapsed 00:15:52 | ETA 00:11:39 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 84/144: seed1_f10000__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:59 | 1.62 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.02 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__classical__yolo26m test: mAP50=0.1828
+[Study queue - rough ETA] 84/144 attempts (58.3%) | elapsed 00:16:01 | ETA 00:11:26 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 85/144: seed1_f10000__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:56 | 3.45 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.12 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__hqgan_0p5__yolo26n test: mAP50=0.2244
+[Study queue - rough ETA] 85/144 attempts (59.0%) | elapsed 00:16:28 | ETA 00:11:26 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 86/144: seed1_f10000__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:44 | 1.86 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.66 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__hqgan_0p5__yolo26m test: mAP50=0.1870
+[Study queue - rough ETA] 86/144 attempts (59.7%) | elapsed 00:16:41 | ETA 00:11:15 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 87/144: seed1_f10000__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:56 | 3.42 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.69 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__hqgan_1p0__yolo26n test: mAP50=0.2056
+[Study queue - rough ETA] 87/144 attempts (60.4%) | elapsed 00:16:53 | ETA 00:11:04 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 88/144: seed1_f10000__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:02:07 | 1.51 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.48 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__hqgan_1p0__yolo26m test: mAP50=0.1824
+[Study queue - rough ETA] 88/144 attempts (61.1%) | elapsed 00:17:06 | ETA 00:10:53 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 89/144: seed1_f10000__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:56 | 3.42 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.26 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__hqgan_2p0__yolo26n test: mAP50=0.2163
+[Study queue - rough ETA] 89/144 attempts (61.8%) | elapsed 00:17:18 | ETA 00:10:42 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 90/144: seed1_f10000__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:43 | 1.88 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.79 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__hqgan_2p0__yolo26m test: mAP50=0.1921
+[Study queue - rough ETA] 90/144 attempts (62.5%) | elapsed 00:17:31 | ETA 00:10:30 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 91/144: seed1_f10000__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:01 | 3.17 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.71 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__copypaste_0p5__yolo26n test: mAP50=0.2325
+[Study queue - rough ETA] 91/144 attempts (63.2%) | elapsed 00:17:53 | ETA 00:10:25 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 92/144: seed1_f10000__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:21 | 2.40 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.61 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__copypaste_0p5__yolo26m test: mAP50=0.2097
+[Study queue - rough ETA] 92/144 attempts (63.9%) | elapsed 00:18:08 | ETA 00:10:15 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 93/144: seed1_f10000__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:51 | 3.75 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.01 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__copypaste_1p0__yolo26n test: mAP50=0.2076
+[Study queue - rough ETA] 93/144 attempts (64.6%) | elapsed 00:18:22 | ETA 00:10:04 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 94/144: seed1_f10000__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:48 | 1.79 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.14 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__copypaste_1p0__yolo26m test: mAP50=0.2018
+[Study queue - rough ETA] 94/144 attempts (65.3%) | elapsed 00:18:36 | ETA 00:09:54 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 95/144: seed1_f10000__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:52 | 3.74 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.60 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__copypaste_2p0__yolo26n test: mAP50=0.2111
+[Study queue - rough ETA] 95/144 attempts (66.0%) | elapsed 00:18:51 | ETA 00:09:43 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 96/144: seed1_f10000__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:49 | 1.78 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.25 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed1_f10000__copypaste_2p0__yolo26m test: mAP50=0.1878
+[Study queue - rough ETA] 96/144 attempts (66.7%) | elapsed 00:19:05 | ETA 00:09:33 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 97/144: seed2_f02500__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:31 | 6.19 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 50.38 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__baseline__yolo26n test: mAP50=0.2122
+[Study queue - rough ETA] 97/144 attempts (67.4%) | elapsed 00:19:14 | ETA 00:09:19 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 98/144: seed2_f02500__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:54 | 1.70 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.60 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__baseline__yolo26m test: mAP50=0.1437
+[Study queue - rough ETA] 98/144 attempts (68.1%) | elapsed 00:19:22 | ETA 00:09:05 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 99/144: seed2_f02500__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:50 | 3.86 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.27 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__classical__yolo26n test: mAP50=0.1924
+[Study queue - rough ETA] 99/144 attempts (68.8%) | elapsed 00:19:33 | ETA 00:08:53 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 100/144: seed2_f02500__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:24 | 2.30 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.34 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__classical__yolo26m test: mAP50=0.1541
+[Study queue - rough ETA] 100/144 attempts (69.4%) | elapsed 00:19:42 | ETA 00:08:40 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 101/144: seed2_f02500__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:00 | 3.19 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 46.73 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__hqgan_0p5__yolo26n test: mAP50=0.1771
+[Study queue - rough ETA] 101/144 attempts (70.1%) | elapsed 00:19:58 | ETA 00:08:30 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 102/144: seed2_f02500__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:36 | 2.00 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.92 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__hqgan_0p5__yolo26m test: mAP50=0.1589
+[Study queue - rough ETA] 102/144 attempts (70.8%) | elapsed 00:20:09 | ETA 00:08:18 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 103/144: seed2_f02500__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:50 | 3.87 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.35 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__hqgan_1p0__yolo26n test: mAP50=0.1987
+[Study queue - rough ETA] 103/144 attempts (71.5%) | elapsed 00:20:21 | ETA 00:08:06 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 104/144: seed2_f02500__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:57 | 1.65 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.14 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__hqgan_1p0__yolo26m test: mAP50=0.1790
+[Study queue - rough ETA] 104/144 attempts (72.2%) | elapsed 00:20:31 | ETA 00:07:53 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 105/144: seed2_f02500__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:05 | 2.97 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.51 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__hqgan_2p0__yolo26n test: mAP50=0.1588
+[Study queue - rough ETA] 105/144 attempts (72.9%) | elapsed 00:20:42 | ETA 00:07:41 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 106/144: seed2_f02500__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:30 | 2.15 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.54 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__hqgan_2p0__yolo26m test: mAP50=0.1569
+[Study queue - rough ETA] 106/144 attempts (73.6%) | elapsed 00:20:52 | ETA 00:07:29 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 107/144: seed2_f02500__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:21 | 2.38 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.26 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__copypaste_0p5__yolo26n test: mAP50=0.1837
+[Study queue - rough ETA] 107/144 attempts (74.3%) | elapsed 00:21:04 | ETA 00:07:17 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 108/144: seed2_f02500__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:38 | 1.97 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.09 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__copypaste_0p5__yolo26m test: mAP50=0.1505
+[Study queue - rough ETA] 108/144 attempts (75.0%) | elapsed 00:21:14 | ETA 00:07:05 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 109/144: seed2_f02500__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:48 | 3.99 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.15 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__copypaste_1p0__yolo26n test: mAP50=0.1893
+[Study queue - rough ETA] 109/144 attempts (75.7%) | elapsed 00:21:24 | ETA 00:06:52 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 110/144: seed2_f02500__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:02:12 | 1.46 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.31 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__copypaste_1p0__yolo26m test: mAP50=0.1470
+[Study queue - rough ETA] 110/144 attempts (76.4%) | elapsed 00:21:34 | ETA 00:06:40 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 111/144: seed2_f02500__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:39 | 4.92 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 53.40 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__copypaste_2p0__yolo26n test: mAP50=0.1850
+[Study queue - rough ETA] 111/144 attempts (77.1%) | elapsed 00:21:43 | ETA 00:06:27 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 112/144: seed2_f02500__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:29 | 2.16 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.34 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f02500__copypaste_2p0__yolo26m test: mAP50=0.1723
+[Study queue - rough ETA] 112/144 attempts (77.8%) | elapsed 00:21:53 | ETA 00:06:15 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 113/144: seed2_f05000__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:38 | 5.07 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 55.27 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__baseline__yolo26n test: mAP50=0.2197
+[Study queue - rough ETA] 113/144 attempts (78.5%) | elapsed 00:22:00 | ETA 00:06:02 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 114/144: seed2_f05000__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:42 | 1.89 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.78 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__baseline__yolo26m test: mAP50=0.2047
+[Study queue - rough ETA] 114/144 attempts (79.2%) | elapsed 00:22:08 | ETA 00:05:49 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 115/144: seed2_f05000__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:14 | 2.61 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.82 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__classical__yolo26n test: mAP50=0.2332
+[Study queue - rough ETA] 115/144 attempts (79.9%) | elapsed 00:22:20 | ETA 00:05:38 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 116/144: seed2_f05000__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:50 | 1.76 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.43 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__classical__yolo26m test: mAP50=0.1986
+[Study queue - rough ETA] 116/144 attempts (80.6%) | elapsed 00:22:28 | ETA 00:05:25 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 117/144: seed2_f05000__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:00 | 3.22 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 50.76 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__hqgan_0p5__yolo26n test: mAP50=0.2224
+[Study queue - rough ETA] 117/144 attempts (81.2%) | elapsed 00:22:51 | ETA 00:05:16 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 118/144: seed2_f05000__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:44 | 1.86 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.73 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__hqgan_0p5__yolo26m test: mAP50=0.1946
+[Study queue - rough ETA] 118/144 attempts (81.9%) | elapsed 00:23:04 | ETA 00:05:05 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 119/144: seed2_f05000__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:57 | 3.37 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 55.12 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__hqgan_1p0__yolo26n test: mAP50=0.2333
+[Study queue - rough ETA] 119/144 attempts (82.6%) | elapsed 00:23:15 | ETA 00:04:53 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 120/144: seed2_f05000__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:43 | 1.88 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.60 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__hqgan_1p0__yolo26m test: mAP50=0.1965
+[Study queue - rough ETA] 120/144 attempts (83.3%) | elapsed 00:23:26 | ETA 00:04:41 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 121/144: seed2_f05000__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:00 | 3.20 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.68 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__hqgan_2p0__yolo26n test: mAP50=0.2290
+[Study queue - rough ETA] 121/144 attempts (84.0%) | elapsed 00:23:37 | ETA 00:04:29 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 122/144: seed2_f05000__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:52 | 1.72 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.38 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__hqgan_2p0__yolo26m test: mAP50=0.1914
+[Study queue - rough ETA] 122/144 attempts (84.7%) | elapsed 00:23:48 | ETA 00:04:18 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 123/144: seed2_f05000__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:04 | 3.02 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 52.68 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__copypaste_0p5__yolo26n test: mAP50=0.2324
+[Study queue - rough ETA] 123/144 attempts (85.4%) | elapsed 00:24:03 | ETA 00:04:06 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 124/144: seed2_f05000__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:51 | 1.74 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.51 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__copypaste_0p5__yolo26m test: mAP50=0.1923
+[Study queue - rough ETA] 124/144 attempts (86.1%) | elapsed 00:24:13 | ETA 00:03:54 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 125/144: seed2_f05000__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:54 | 3.55 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.51 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__copypaste_1p0__yolo26n test: mAP50=0.2319
+[Study queue - rough ETA] 125/144 attempts (86.8%) | elapsed 00:24:24 | ETA 00:03:42 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 126/144: seed2_f05000__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:02:05 | 1.55 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 39.77 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__copypaste_1p0__yolo26m test: mAP50=0.1919
+[Study queue - rough ETA] 126/144 attempts (87.5%) | elapsed 00:24:34 | ETA 00:03:31 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 127/144: seed2_f05000__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:48 | 4.02 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:03 | ETA 00:00:00 | 55.47 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__copypaste_2p0__yolo26n test: mAP50=0.2224
+[Study queue - rough ETA] 127/144 attempts (88.2%) | elapsed 00:24:44 | ETA 00:03:19 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 128/144: seed2_f05000__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:29 | 2.16 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.35 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f05000__copypaste_2p0__yolo26m test: mAP50=0.1947
+[Study queue - rough ETA] 128/144 attempts (88.9%) | elapsed 00:24:55 | ETA 00:03:07 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 129/144: seed2_f10000__baseline__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:36 | 5.32 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:03 | ETA 00:00:00 | 55.70 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__baseline__yolo26n test: mAP50=0.2256
+[Study queue - rough ETA] 129/144 attempts (89.6%) | elapsed 00:25:02 | ETA 00:02:55 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 130/144: seed2_f10000__baseline__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:53 | 1.72 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.49 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__baseline__yolo26m test: mAP50=0.2045
+[Study queue - rough ETA] 130/144 attempts (90.3%) | elapsed 00:25:10 | ETA 00:02:43 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 131/144: seed2_f10000__classical__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:57 | 3.41 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:03 | ETA 00:00:00 | 55.53 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__classical__yolo26n test: mAP50=0.2062
+[Study queue - rough ETA] 131/144 attempts (91.0%) | elapsed 00:25:26 | ETA 00:02:31 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 132/144: seed2_f10000__classical__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:55 | 1.68 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.00 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__classical__yolo26m test: mAP50=0.2088
+[Study queue - rough ETA] 132/144 attempts (91.7%) | elapsed 00:25:36 | ETA 00:02:20 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 133/144: seed2_f10000__hqgan_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:55 | 3.52 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.23 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__hqgan_0p5__yolo26n test: mAP50=0.2406
+[Study queue - rough ETA] 133/144 attempts (92.4%) | elapsed 00:26:03 | ETA 00:02:09 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 134/144: seed2_f10000__hqgan_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:53 | 1.71 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.45 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__hqgan_0p5__yolo26m test: mAP50=0.1973
+[Study queue - rough ETA] 134/144 attempts (93.1%) | elapsed 00:26:15 | ETA 00:01:58 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 135/144: seed2_f10000__hqgan_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:47 | 4.07 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.15 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__hqgan_1p0__yolo26n test: mAP50=0.2267
+[Study queue - rough ETA] 135/144 attempts (93.8%) | elapsed 00:26:28 | ETA 00:01:46 | 0.09 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 136/144: seed2_f10000__hqgan_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:58 | 1.64 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.05 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__hqgan_1p0__yolo26m test: mAP50=0.2003
+[Study queue - rough ETA] 136/144 attempts (94.4%) | elapsed 00:26:40 | ETA 00:01:34 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 137/144: seed2_f10000__hqgan_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:56 | 3.47 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 54.53 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__hqgan_2p0__yolo26n test: mAP50=0.2235
+[Study queue - rough ETA] 137/144 attempts (95.1%) | elapsed 00:26:53 | ETA 00:01:22 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 138/144: seed2_f10000__hqgan_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:55 | 1.68 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.33 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__hqgan_2p0__yolo26m test: mAP50=0.2049
+[Study queue - rough ETA] 138/144 attempts (95.8%) | elapsed 00:27:05 | ETA 00:01:11 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 139/144: seed2_f10000__copypaste_0p5__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:59 | 3.25 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 50.58 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__copypaste_0p5__yolo26n test: mAP50=0.2371
+[Study queue - rough ETA] 139/144 attempts (96.5%) | elapsed 00:27:25 | ETA 00:00:59 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 140/144: seed2_f10000__copypaste_0p5__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:01:33 | 2.06 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 41.15 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__copypaste_0p5__yolo26m test: mAP50=0.2167
+[Study queue - rough ETA] 140/144 attempts (97.2%) | elapsed 00:27:40 | ETA 00:00:47 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 141/144: seed2_f10000__copypaste_1p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:55 | 3.49 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.55 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__copypaste_1p0__yolo26n test: mAP50=0.2467
+[Study queue - rough ETA] 141/144 attempts (97.9%) | elapsed 00:27:54 | ETA 00:00:36 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 142/144: seed2_f10000__copypaste_1p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:47 | 1.80 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.47 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__copypaste_1p0__yolo26m test: mAP50=0.2102
+[Study queue - rough ETA] 142/144 attempts (98.6%) | elapsed 00:28:09 | ETA 00:00:24 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 143/144: seed2_f10000__copypaste_2p0__yolo26n | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:00 | ETA 00:00:55 | 3.49 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:04 | ETA 00:00:00 | 51.91 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__copypaste_2p0__yolo26n test: mAP50=0.2273
+[Study queue - rough ETA] 143/144 attempts (99.3%) | elapsed 00:28:23 | ETA 00:00:12 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+
+Starting job 144/144: seed2_f10000__copypaste_2p0__yolo26m | preparing training data
+[Evaluation inference] 0/194 images (0.0%) | elapsed 00:00:00 | ETA estimating... | speed estimating...
+[Evaluation inference] 1/194 images (0.5%) | elapsed 00:00:01 | ETA 00:01:48 | 1.79 images/s
+[Evaluation inference] 194/194 images (100.0%) | elapsed 00:00:05 | ETA 00:00:00 | 40.31 images/s
+Computing detection metrics and bootstrap intervals...
+Complete seed2_f10000__copypaste_2p0__yolo26m test: mAP50=0.1910
+[Study queue - rough ETA] 144/144 attempts (100.0%) | elapsed 00:28:38 | ETA 00:00:00 | 0.08 attempts/s | complete; includes selected attempts only, not GAN training/review
+{'complete': 144}
+Report: C:\Users\DeskEB2117-11\Documents\aircraft-data-efficiency\results\studies\detection_study\report

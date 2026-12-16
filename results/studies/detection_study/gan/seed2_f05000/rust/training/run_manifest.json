@@ -1,0 +1,60 @@
+{
+  "method": "hqgan_paper_guided_reconstruction_v2",
+  "smoke": false,
+  "settings": {
+    "discriminator": "projected",
+    "diffaugment": [
+      "color",
+      "translation",
+      "cutout"
+    ],
+    "resolution": 64,
+    "latent_dim": 128,
+    "width": 0.25,
+    "hsc_alpha": 1.0,
+    "hsc_magnitude": true,
+    "batch_size": 16,
+    "learning_rate": 0.0002,
+    "adam_betas": [
+      0.5,
+      0.999
+    ],
+    "generator_objective": "non_saturating",
+    "ema_decay": 0.999,
+    "crop": {
+      "margin": 0.125,
+      "min_box_side": 32,
+      "canonical_orientation": true
+    },
+    "seed": 2,
+    "cpu_threads": 2,
+    "checkpoint_every": 2500,
+    "ahd": {
+      "beta_start": 0.0001,
+      "beta_end": 0.01,
+      "max_steps": 500,
+      "initial_steps": 1.0,
+      "target": 0.6,
+      "gain": 1.0,
+      "interval": 4
+    }
+  },
+  "steps_requested": 62500,
+  "identity": {
+    "training_subset_sha256": "feeadb81225282ff2ebee1c85ea62fc9b948e0c34bfc986777a0a7dc63073fd4",
+    "split_manifest_sha256": "dac6b313a04b42eccdc1f90744ece2f996e5eac3a883b49bfd24c7d024ab8d92",
+    "patch_records_sha256": "81dbad152859b3200d1402e8b16a17b67fc80422cfbf95d7020bd8e77cc0a5d1",
+    "class_name": "rust",
+    "quality": "provisional",
+    "crop": {
+      "margin": 0.125,
+      "min_box_side": 32,
+      "canonical_orientation": true
+    }
+  },
+  "torch_version": "2.14.1+cu126",
+  "device": "cuda:0",
+  "preprocessing": "RGB, bilinear square resize, [-1,1]",
+  "sampling": "averaged generator weights, standing BatchNorm statistics, eval mode",
+  "paper_reproduction": false
+}

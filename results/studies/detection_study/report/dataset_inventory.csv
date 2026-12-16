@@ -1,0 +1,10 @@
+split,class,images,groups,class_images,instances,median_area_px,quality
+train,missing-rivet,683,25,203,1586,1593.9629999999886,provisional
+train,rust,683,25,466,1090,4205.508999999996,provisional
+train,scratch,683,25,541,1730,2124.5729999999994,provisional
+val,missing-rivet,106,6,52,427,1993.2219999999966,provisional
+val,rust,106,6,67,170,2630.6731999999993,provisional
+val,scratch,106,6,69,148,2794.3149999999982,provisional
+test,missing-rivet,194,7,51,248,2210.9762999999984,provisional
+test,rust,194,7,126,428,3214.4899999999993,provisional
+test,scratch,194,7,173,631,1567.5000000000007,provisional

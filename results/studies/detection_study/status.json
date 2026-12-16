@@ -1,0 +1,722 @@
+{
+  "seed0_f02500__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__baseline__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__baseline__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__classical__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__classical__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f02500__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f02500__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f02500__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__baseline__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__baseline__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__classical__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__classical__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f05000__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f05000__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f05000__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__baseline__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__baseline__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__classical__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__classical__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed0_f10000__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed0_f10000__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed0_f10000__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__baseline__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__baseline__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__classical__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__classical__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f02500__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f02500__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f02500__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__baseline__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__baseline__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__classical__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__classical__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f05000__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f05000__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f05000__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__baseline__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__baseline__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__classical__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__classical__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed1_f10000__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed1_f10000__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed1_f10000__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__baseline__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__baseline__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__classical__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__classical__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f02500__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f02500__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f02500__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__baseline__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__baseline__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__classical__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__classical__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f05000__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f05000__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f05000__copypaste_2p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__baseline__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__baseline__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__baseline__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__baseline__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__baseline__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__baseline__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__classical__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__classical__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__classical__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__classical__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__classical__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__classical__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__hqgan_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_0p5__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__hqgan_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_0p5__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__hqgan_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_1p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__hqgan_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_1p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__hqgan_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_2p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__hqgan_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__hqgan_2p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__copypaste_0p5__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_0p5__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_0p5__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__copypaste_0p5__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_0p5__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_0p5__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__copypaste_1p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_1p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_1p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__copypaste_1p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_1p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_1p0__yolo26m/test/metrics.json"
+  },
+  "seed2_f10000__copypaste_2p0__yolo26n": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_2p0__yolo26n/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_2p0__yolo26n/test/metrics.json"
+  },
+  "seed2_f10000__copypaste_2p0__yolo26m": {
+    "status": "complete",
+    "validation_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_2p0__yolo26m/val/metrics.json",
+    "test_metrics": "results/studies/detection_study/runs/seed2_f10000__copypaste_2p0__yolo26m/test/metrics.json"
+  }
+}

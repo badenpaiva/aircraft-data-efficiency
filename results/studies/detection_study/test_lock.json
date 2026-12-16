@@ -1,0 +1,72 @@
+{
+  "plan_identity": "e313ff5d214e8363550ada86124153ed20fc706248ec2e77a88a1c54087a1b05",
+  "code_identity": "6ba8b2b357462a1aed64d388b053ba685c9ae653d1625f0d6772d9138bdbc340",
+  "statistics": {
+    "metric": "map50",
+    "equivalence_margin": 0.02,
+    "reference_arm": "baseline",
+    "primary": [
+      [
+        "hqgan_0p5",
+        "baseline"
+      ],
+      [
+        "hqgan_1p0",
+        "baseline"
+      ],
+      [
+        "hqgan_2p0",
+        "baseline"
+      ]
+    ],
+    "secondary": [
+      [
+        "hqgan_0p5",
+        "copypaste_0p5"
+      ],
+      [
+        "hqgan_1p0",
+        "copypaste_1p0"
+      ],
+      [
+        "hqgan_2p0",
+        "copypaste_2p0"
+      ],
+      [
+        "hqgan_0p5",
+        "classical"
+      ],
+      [
+        "hqgan_1p0",
+        "classical"
+      ],
+      [
+        "hqgan_2p0",
+        "classical"
+      ],
+      [
+        "copypaste_0p5",
+        "baseline"
+      ],
+      [
+        "copypaste_1p0",
+        "baseline"
+      ],
+      [
+        "copypaste_2p0",
+        "baseline"
+      ],
+      [
+        "classical",
+        "baseline"
+      ]
+    ],
+    "alpha": 0.05,
+    "paired_metrics": [
+      "map50",
+      "map50_95",
+      "macro_f1"
+    ]
+  },
+  "note": "The analysis above was fixed in the plan before any run. Test results must not be used to tune this study."
+}
